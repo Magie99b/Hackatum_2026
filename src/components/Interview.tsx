@@ -134,3 +134,4 @@ export function Interview({ patientCase, diagnosisOptions }: Props) {
       </div>
     </div>
   );
+}
