@@ -1,0 +1,55 @@
+{
+  "id": 12,
+  "title": "Tired all the time",
+  "setting": "General practice, routine appointment in February.",
+  "personality": "dry-humour-downplayer",
+  "patient": {
+    "name": "Ana Kowalczyk",
+    "age": 42,
+    "sex": "female",
+    "occupation": "Teaching assistant"
+  },
+  "lifeStory": "Ana has three children aged 8 to 15 and works at a primary school. Her partner works night shifts, so she does most of the running around. She used to run 5 km on Sundays.",
+  "openingComplaint": "I'm just tired all the time. I put it down to the kids, but it's getting silly.",
+  "facts": [
+    { "id": "pc-fatigue", "category": "presenting_complaint", "text": "Tired and weak for about four months, getting worse; she naps after work.", "important": true },
+    { "id": "pc-breath", "category": "presenting_complaint", "text": "Out of breath on the stairs and when hurrying, which never used to happen. She stopped her Sunday runs.", "important": true },
+    { "id": "pc-periods", "category": "presenting_complaint", "text": "Her periods have become very heavy over the past year: she floods through pads at night, passes clots, and each period lasts eight days.", "important": true },
+    { "id": "pc-heart", "category": "presenting_complaint", "text": "Her heart pounds after climbing stairs, and she feels dizzy if she stands up quickly." },
+    { "id": "pc-ice", "category": "presenting_complaint", "text": "She has started craving and crunching ice cubes.", "hidden": true },
+    { "id": "pc-pale", "category": "presenting_complaint", "text": "Her partner says she looks pale, and her nails break easily." },
+    { "id": "neg-bowel", "category": "systems_review", "text": "No blood in her stools, no black stools and no change in her bowel habit.", "important": true },
+    { "id": "neg-weight", "category": "systems_review", "text": "Her weight is steady, her appetite is fine and she has no night sweats or fever.", "important": true },
+    { "id": "neg-thyroid", "category": "systems_review", "text": "She doesn't feel cold, isn't constipated and hasn't gained weight; her skin and hair are normal." },
+    { "id": "neg-mood", "category": "systems_review", "text": "Her mood is fine, she doesn't feel anxious, and she still enjoys things." },
+    { "id": "neg-sleep", "category": "systems_review", "text": "She sleeps well, doesn't snore loudly and nobody has seen her stop breathing at night." },
+    { "id": "neg-numb", "category": "systems_review", "text": "No numbness or tingling in her hands or feet and no sore tongue." },
+    { "id": "neg-diet", "category": "social_history", "text": "She eats meat and fish several times a week; she isn't vegetarian." },
+    { "id": "neg-heart-failure", "category": "systems_review", "text": "No chest pain, no swollen ankles, and she can lie flat at night." },
+    { "id": "neg-thirst", "category": "systems_review", "text": "She isn't thirsty and isn't passing more urine than usual." },
+    { "id": "ice-ideas", "category": "ideas_concerns_expectations", "text": "She thinks it's just being busy and getting older." },
+    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "She is afraid it might be leukaemia, like a friend's sister had.", "hidden": true, "important": true },
+    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "She wants a blood test and 'a tonic'." },
+    { "id": "pmh-fibroid", "category": "past_medical_history", "text": "An ultrasound three years ago showed a small fibroid in her womb.", "important": true },
+    { "id": "pmh", "category": "past_medical_history", "text": "Three normal pregnancies and births. She had her tubes tied after the third child." },
+    { "id": "med", "category": "medication", "text": "Ibuprofen during her periods. No iron tablets or other regular medicines." },
+    { "id": "allergies", "category": "allergies", "text": "No known allergies." },
+    { "id": "fh", "category": "family_history", "text": "Her mother had very heavy periods and a hysterectomy at 45." },
+    { "id": "sh", "category": "social_history", "text": "Doesn't smoke and drinks little alcohol." }
+  ],
+  "diagnosis": {
+    "name": "Iron deficiency anaemia"
+  },
+  "differentials": [
+    { "diagnosis": "Iron deficiency anaemia", "correct": true, "supports": [ "pc-fatigue", "pc-breath", "pc-periods", "pc-heart", "pc-ice", "pc-pale", "pmh-fibroid" ], "rulesOut": [] },
+    { "diagnosis": "Hypothyroidism", "supports": [ "pc-fatigue" ], "rulesOut": [ "neg-thyroid" ] },
+    { "diagnosis": "Depression", "supports": [ "pc-fatigue" ], "rulesOut": [ "neg-mood" ] },
+    { "diagnosis": "Anxiety disorder with panic attacks", "supports": [ "pc-heart" ], "rulesOut": [ "neg-mood" ] },
+    { "diagnosis": "Vitamin B12 deficiency anaemia", "supports": [ "pc-fatigue", "pc-pale" ], "rulesOut": [ "neg-numb", "neg-diet" ] },
+    { "diagnosis": "Colorectal cancer", "supports": [ "pc-fatigue" ], "rulesOut": [ "neg-bowel", "neg-weight" ] },
+    { "diagnosis": "Lymphoma", "supports": [ "pc-fatigue" ], "rulesOut": [ "neg-weight" ] },
+    { "diagnosis": "Heart failure", "supports": [ "pc-breath" ], "rulesOut": [ "neg-heart-failure" ] },
+    { "diagnosis": "Obstructive sleep apnoea", "supports": [ "pc-fatigue" ], "rulesOut": [ "neg-sleep" ] },
+    { "diagnosis": "Type 2 diabetes mellitus", "supports": [ "pc-fatigue" ], "rulesOut": [ "neg-thirst" ] }
+  ]
+}

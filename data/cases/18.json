@@ -1,0 +1,52 @@
+{
+  "id": 18,
+  "title": "Stiff shoulders and hips",
+  "setting": "General practice, routine appointment in November.",
+  "personality": "chatty-storyteller",
+  "patient": {
+    "name": "Margaret O'Brien",
+    "age": 74,
+    "sex": "female",
+    "occupation": "Retired primary school teacher"
+  },
+  "lifeStory": "Margaret taught for 35 years and still runs the church flower rota. She cares for her husband, who has dementia, and has a large garden she is proud of.",
+  "openingComplaint": "My shoulders and hips are so stiff in the mornings I can hardly get out of bed. It took me ages to get dressed today.",
+  "facts": [
+    { "id": "pc-stiff", "category": "presenting_complaint", "text": "Pain and stiffness in both shoulders and upper arms, and in both hips and thighs, for five weeks.", "important": true },
+    { "id": "pc-morning", "category": "presenting_complaint", "text": "The stiffness is worst in the morning and lasts more than an hour; she has to roll out of bed.", "important": true },
+    { "id": "pc-function", "category": "presenting_complaint", "text": "She can't lift her arms to brush her hair, and struggles to get up from a low chair.", "important": true },
+    { "id": "pc-onset", "category": "presenting_complaint", "text": "It came on over about two weeks.", "important": true },
+    { "id": "pc-unwell", "category": "presenting_complaint", "text": "She feels generally unwell and tired and has lost 2 kg." },
+    { "id": "neg-headache", "category": "systems_review", "text": "No new headache, no tender scalp, no jaw pain when chewing and no problems with her eyesight.", "important": true },
+    { "id": "neg-small-joints", "category": "systems_review", "text": "Her hands, wrists and feet are not swollen or painful.", "important": true },
+    { "id": "neg-weakness", "category": "systems_review", "text": "Her muscles are sore and stiff but not weak: once she has loosened up she can climb stairs. Her urine is a normal colour." },
+    { "id": "neg-statin", "category": "medication", "text": "She doesn't take a cholesterol tablet." },
+    { "id": "neg-thyroid", "category": "systems_review", "text": "She doesn't feel cold and isn't constipated." },
+    { "id": "neg-injury", "category": "systems_review", "text": "No fall or injury, and it didn't start after lifting anything." },
+    { "id": "neg-one-side", "category": "systems_review", "text": "Both sides are affected equally, and her hips are as stiff as her shoulders." },
+    { "id": "neg-cancer", "category": "systems_review", "text": "No lumps, cough, night sweats or blood loss, and no bone pain at night." },
+    { "id": "ice-ideas", "category": "ideas_concerns_expectations", "text": "She thinks it's arthritis from all the gardening." },
+    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "She is worried she can't look after her husband if she can't get dressed herself.", "hidden": true, "important": true },
+    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "She wants to be able to move freely again." },
+    { "id": "pmh", "category": "past_medical_history", "text": "Osteoarthritis in her knees for years, which aches after long walks. High blood pressure." },
+    { "id": "med", "category": "medication", "text": "Amlodipine for blood pressure. Paracetamol hardly helps with the new pain." },
+    { "id": "allergies", "category": "allergies", "text": "No known allergies." },
+    { "id": "fh", "category": "family_history", "text": "Nothing relevant that she knows of." },
+    { "id": "sh", "category": "social_history", "text": "Lives with her husband and is his main carer. Never smoked; a small sherry on Sundays." }
+  ],
+  "diagnosis": {
+    "name": "Polymyalgia rheumatica"
+  },
+  "differentials": [
+    { "diagnosis": "Polymyalgia rheumatica", "correct": true, "supports": [ "pc-stiff", "pc-morning", "pc-function", "pc-onset", "pc-unwell" ], "rulesOut": [] },
+    { "diagnosis": "Rheumatoid arthritis", "supports": [ "pc-morning" ], "rulesOut": [ "neg-small-joints" ] },
+    { "diagnosis": "Polymyositis", "supports": [ "pc-function" ], "rulesOut": [ "neg-weakness" ] },
+    { "diagnosis": "Statin-induced myopathy", "supports": [ "pc-stiff" ], "rulesOut": [ "neg-statin" ] },
+    { "diagnosis": "Hypothyroidism", "supports": [ "pc-unwell" ], "rulesOut": [ "neg-thyroid" ] },
+    { "diagnosis": "Frozen shoulder (adhesive capsulitis)", "supports": [ "pc-function" ], "rulesOut": [ "neg-one-side" ] },
+    { "diagnosis": "Rotator cuff tear", "supports": [], "rulesOut": [ "neg-injury", "neg-one-side" ] },
+    { "diagnosis": "Osteoarthritis", "supports": [ "pmh" ], "rulesOut": [ "pc-morning", "pc-onset" ] },
+    { "diagnosis": "Fibromyalgia", "supports": [ "pc-stiff" ], "rulesOut": [ "pc-onset" ] },
+    { "diagnosis": "Metastatic cancer", "supports": [ "pc-unwell" ], "rulesOut": [ "neg-cancer" ] }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": 17,
+  "title": "Tiredness and swollen ankles",
+  "setting": "General practice, routine appointment in August, booked after his diabetes nurse suggested it.",
+  "personality": "matter-of-fact",
+  "patient": {
+    "name": "Tomasz Kowalski",
+    "age": 68,
+    "sex": "male",
+    "occupation": "Retired bus mechanic"
+  },
+  "lifeStory": "Tomasz worked on buses for 40 years. He lives with his wife, looks after his allotment and is a keen chess player at the local club. His knees have troubled him for years.",
+  "openingComplaint": "I've been feeling washed out for months, and my ankles keep swelling. My diabetes nurse said I should see you.",
+  "facts": [
+    { "id": "pc-fatigue", "category": "presenting_complaint", "text": "Tired and washed out for about six months, slowly getting worse.", "important": true },
+    { "id": "pc-ankles", "category": "presenting_complaint", "text": "Both ankles swell by the evening and his socks leave deep marks.", "important": true },
+    { "id": "pc-night-urine", "category": "presenting_complaint", "text": "He gets up three times a night to pass urine.", "important": true },
+    { "id": "pc-itch", "category": "presenting_complaint", "text": "His skin itches all over, without a rash.", "important": true },
+    { "id": "pc-appetite", "category": "presenting_complaint", "text": "Poor appetite, a metallic taste, and he feels slightly sick in the mornings." },
+    { "id": "pc-cramps", "category": "presenting_complaint", "text": "Leg cramps at night." },
+    { "id": "pc-froth", "category": "presenting_complaint", "text": "His urine is often frothy." },
+    { "id": "pmh-diabetes", "category": "past_medical_history", "text": "Type 2 diabetes for 20 years, often poorly controlled. The eye clinic found diabetes-related changes in his eyes.", "important": true },
+    { "id": "pmh-bp", "category": "past_medical_history", "text": "High blood pressure for 15 years, hard to control.", "important": true },
+    { "id": "med-nsaid", "category": "medication", "text": "He takes ibuprofen most days for his knee pain.", "important": true },
+    { "id": "med", "category": "medication", "text": "Metformin, ramipril and amlodipine." },
+    { "id": "neg-stream", "category": "systems_review", "text": "His urine stream is strong, he has no trouble starting, and his bladder feels empty afterwards." },
+    { "id": "neg-sudden", "category": "presenting_complaint", "text": "It came on slowly over months; he hasn't had vomiting, diarrhoea or any recent illness." },
+    { "id": "neg-breath", "category": "systems_review", "text": "Not short of breath, no chest pain, and he sleeps flat on one pillow." },
+    { "id": "neg-liver", "category": "systems_review", "text": "He hardly drinks alcohol, his skin and eyes aren't yellow, and his tummy isn't swollen." },
+    { "id": "neg-thyroid", "category": "systems_review", "text": "He doesn't feel cold and hasn't gained weight." },
+    { "id": "neg-bone", "category": "systems_review", "text": "No bone or back pain, no weight loss and no night sweats." },
+    { "id": "neg-bleeding", "category": "systems_review", "text": "No black stools and no blood in his stools." },
+    { "id": "neg-veins", "category": "systems_review", "text": "No varicose veins and no brown skin changes on his legs." },
+    { "id": "neg-mood", "category": "systems_review", "text": "His mood is fine; he enjoys chess and his grandchildren." },
+    { "id": "ice-ideas", "category": "ideas_concerns_expectations", "text": "He thinks it's his diabetes tablets or just age." },
+    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "He is afraid of dialysis: a friend from the chess club goes three times a week.", "hidden": true, "important": true },
+    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "He wants water tablets for his ankles." },
+    { "id": "allergies", "category": "allergies", "text": "No known allergies." },
+    { "id": "fh", "category": "family_history", "text": "His father had diabetes and 'kidney trouble' in old age." },
+    { "id": "sh", "category": "social_history", "text": "Lives with his wife. Stopped smoking ten years ago after 30 years. Rarely drinks." }
+  ],
+  "diagnosis": {
+    "name": "Chronic kidney disease"
+  },
+  "differentials": [
+    { "diagnosis": "Chronic kidney disease", "correct": true, "supports": [ "pc-fatigue", "pc-ankles", "pc-night-urine", "pc-itch", "pc-appetite", "pc-cramps", "pc-froth", "pmh-diabetes", "pmh-bp", "med-nsaid", "fh" ], "rulesOut": [] },
+    { "diagnosis": "Heart failure", "supports": [ "pc-ankles", "pc-fatigue" ], "rulesOut": [ "neg-breath" ] },
+    { "diagnosis": "Benign prostatic hyperplasia", "supports": [ "pc-night-urine" ], "rulesOut": [ "neg-stream" ] },
+    { "diagnosis": "Acute kidney injury", "supports": [ "med-nsaid" ], "rulesOut": [ "neg-sudden" ] },
+    { "diagnosis": "Liver cirrhosis", "supports": [ "pc-ankles", "pc-itch" ], "rulesOut": [ "neg-liver" ] },
+    { "diagnosis": "Hypothyroidism", "supports": [ "pc-fatigue" ], "rulesOut": [ "neg-thyroid" ] },
+    { "diagnosis": "Multiple myeloma", "supports": [ "pc-fatigue" ], "rulesOut": [ "neg-bone" ] },
+    { "diagnosis": "Colorectal cancer", "supports": [ "pc-fatigue" ], "rulesOut": [ "neg-bleeding", "neg-bone" ] },
+    { "diagnosis": "Chronic venous insufficiency", "supports": [ "pc-ankles" ], "rulesOut": [ "neg-veins" ] },
+    { "diagnosis": "Depression", "supports": [ "pc-fatigue", "pc-appetite" ], "rulesOut": [ "neg-mood" ] }
+  ]
+}

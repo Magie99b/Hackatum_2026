@@ -1,0 +1,52 @@
+{
+  "id": 20,
+  "title": "Up at night to pass urine",
+  "setting": "General practice, routine appointment in October.",
+  "personality": "chatty-storyteller",
+  "patient": {
+    "name": "Giuseppe Romano",
+    "age": 88,
+    "sex": "male",
+    "occupation": "Retired tailor"
+  },
+  "lifeStory": "Giuseppe came to the country at 20 and ran a tailor's shop for 50 years. He has been married to his wife Rosa for 62 years, still makes his own tomato sauce and goes to the café every morning.",
+  "openingComplaint": "I'm up four or five times a night to pee, and it takes forever to get going. My wife's fed up with me creeping about.",
+  "facts": [
+    { "id": "pc-night", "category": "presenting_complaint", "text": "He gets up four or five times a night to pass urine.", "important": true },
+    { "id": "pc-hesitancy", "category": "presenting_complaint", "text": "He has to wait and strain before the stream starts.", "important": true },
+    { "id": "pc-stream", "category": "presenting_complaint", "text": "The stream is weak, stops and starts, and he dribbles at the end.", "important": true },
+    { "id": "pc-emptying", "category": "presenting_complaint", "text": "His bladder never feels quite empty, and he needs to go again soon after.", "important": true },
+    { "id": "pc-duration", "category": "presenting_complaint", "text": "It has slowly got worse over three or four years.", "important": true },
+    { "id": "pc-urgency", "category": "presenting_complaint", "text": "Sometimes he has to rush to the toilet." },
+    { "id": "neg-burning", "category": "systems_review", "text": "No burning or pain when passing urine, no fever, and his urine isn't cloudy." },
+    { "id": "neg-blood", "category": "systems_review", "text": "He has never seen blood in his urine.", "important": true },
+    { "id": "neg-bone", "category": "systems_review", "text": "No back or bone pain, no weight loss, and his appetite is good." },
+    { "id": "neg-retention", "category": "systems_review", "text": "He has never been completely unable to pass urine, and his lower tummy isn't painful or swollen." },
+    { "id": "neg-thirst", "category": "systems_review", "text": "He isn't thirsty and doesn't drink much in the evening; his sugar test last year was normal." },
+    { "id": "neg-ankles", "category": "systems_review", "text": "No swollen ankles and no breathlessness; he sleeps flat." },
+    { "id": "neg-neuro", "category": "systems_review", "text": "No numbness or weakness in his legs, no back injury and no bowel problems." },
+    { "id": "ice-ideas", "category": "ideas_concerns_expectations", "text": "He thinks it's just old age and too much tea." },
+    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "He is afraid it's cancer, like his friend from the café had.", "hidden": true, "important": true },
+    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "He wants to sleep through the night but doesn't want an operation at his age." },
+    { "id": "pmh", "category": "past_medical_history", "text": "High blood pressure. Cataract operations on both eyes. A hernia repair 20 years ago." },
+    { "id": "med", "category": "medication", "text": "Amlodipine 5 mg and eye drops. No water tablets." },
+    { "id": "allergies", "category": "allergies", "text": "No known allergies." },
+    { "id": "fh", "category": "family_history", "text": "His brother had a 'prostate operation' in his seventies." },
+    { "id": "sh", "category": "social_history", "text": "Lives with his wife. Never smoked; a glass of red wine with lunch." }
+  ],
+  "diagnosis": {
+    "name": "Benign prostatic hyperplasia"
+  },
+  "differentials": [
+    { "diagnosis": "Benign prostatic hyperplasia", "correct": true, "supports": [ "pc-night", "pc-hesitancy", "pc-stream", "pc-emptying", "pc-duration", "pc-urgency", "fh" ], "rulesOut": [] },
+    { "diagnosis": "Urinary tract infection", "supports": [ "pc-urgency" ], "rulesOut": [ "neg-burning" ] },
+    { "diagnosis": "Acute prostatitis", "supports": [ "pc-urgency" ], "rulesOut": [ "neg-burning" ] },
+    { "diagnosis": "Metastatic prostate cancer", "supports": [ "pc-stream" ], "rulesOut": [ "neg-bone" ] },
+    { "diagnosis": "Bladder cancer", "supports": [ "pc-urgency" ], "rulesOut": [ "neg-blood" ] },
+    { "diagnosis": "Acute urinary retention", "supports": [ "pc-emptying" ], "rulesOut": [ "neg-retention" ] },
+    { "diagnosis": "Diabetes mellitus", "supports": [ "pc-night" ], "rulesOut": [ "neg-thirst" ] },
+    { "diagnosis": "Heart failure", "supports": [ "pc-night" ], "rulesOut": [ "neg-ankles" ] },
+    { "diagnosis": "Neurogenic bladder", "supports": [ "pc-emptying" ], "rulesOut": [ "neg-neuro" ] },
+    { "diagnosis": "Overactive bladder", "supports": [ "pc-urgency", "pc-night" ], "rulesOut": [ "pc-hesitancy", "pc-stream" ] }
+  ]
+}

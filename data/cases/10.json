@@ -1,0 +1,53 @@
+{
+  "id": 10,
+  "title": "Recurring headaches",
+  "setting": "General practice, routine appointment in October.",
+  "personality": "anxious-worrier",
+  "patient": {
+    "name": "Priya Nair",
+    "age": 31,
+    "sex": "female",
+    "occupation": "Software tester"
+  },
+  "lifeStory": "Priya started a demanding new job in spring and often works late. She lives with her partner and their cat, runs in the park when she can and is learning to play the piano.",
+  "openingComplaint": "I keep getting these awful headaches. The last one put me in bed for a whole day.",
+  "facts": [
+    { "id": "pc-character", "category": "presenting_complaint", "text": "Throbbing, pounding pain, usually on the left side of her head, sometimes on the right.", "important": true },
+    { "id": "pc-pattern", "category": "presenting_complaint", "text": "Attacks two or three times a month, lasting 6 to 24 hours. Between attacks she feels completely fine.", "important": true },
+    { "id": "pc-associated", "category": "presenting_complaint", "text": "During an attack she feels sick and sometimes vomits, and light and noise are unbearable, so she lies in a dark room.", "important": true },
+    { "id": "pc-movement", "category": "presenting_complaint", "text": "Climbing stairs or moving about makes the pain worse.", "important": true },
+    { "id": "pc-triggers", "category": "presenting_complaint", "text": "Attacks often come before her period, after a bad night's sleep or when she skips meals." },
+    { "id": "pc-history", "category": "presenting_complaint", "text": "She has had milder headaches like this since her late teens; they have become more frequent this year." },
+    { "id": "neg-aura", "category": "systems_review", "text": "No flashing lights, zigzag lines or numbness before or during the attacks." },
+    { "id": "neg-thunderclap", "category": "systems_review", "text": "She has never had a sudden headache that reached its worst within a minute.", "important": true },
+    { "id": "neg-fever-neck", "category": "systems_review", "text": "No fever and no stiff neck during the attacks." },
+    { "id": "neg-neuro", "category": "systems_review", "text": "No weakness, numbness, trouble speaking, double vision or confusion.", "important": true },
+    { "id": "neg-morning", "category": "systems_review", "text": "The headaches aren't worse in the morning, when lying down, coughing or bending, and don't wake her from sleep." },
+    { "id": "neg-eye", "category": "systems_review", "text": "The pain isn't centred on one eye, and her eye doesn't go red, watery or droopy during attacks." },
+    { "id": "neg-painkillers", "category": "medication", "text": "She takes ibuprofen only on attack days, about five days a month." },
+    { "id": "neg-sinus", "category": "systems_review", "text": "No blocked nose and no pain or pressure in her face." },
+    { "id": "ice-ideas", "category": "ideas_concerns_expectations", "text": "She thinks it might be her eyes or stress at work." },
+    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "She is terrified it is a brain tumour; a colleague's mother died of one this year.", "hidden": true, "important": true },
+    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "She wants a brain scan." },
+    { "id": "pmh", "category": "past_medical_history", "text": "Healthy. Bad motion sickness as a child." },
+    { "id": "med", "category": "medication", "text": "No regular medicines. Uses condoms for contraception." },
+    { "id": "allergies", "category": "allergies", "text": "No known allergies." },
+    { "id": "fh", "category": "family_history", "text": "Her mother had 'sick headaches' for years that eased after the menopause." },
+    { "id": "sh", "category": "social_history", "text": "Sleeps badly with the new job, drinks three coffees a day, rarely drinks alcohol, never smoked." }
+  ],
+  "diagnosis": {
+    "name": "Migraine without aura"
+  },
+  "differentials": [
+    { "diagnosis": "Migraine without aura", "correct": true, "supports": [ "pc-character", "pc-pattern", "pc-associated", "pc-movement", "pc-triggers", "pc-history", "pmh", "fh" ], "rulesOut": [] },
+    { "diagnosis": "Tension-type headache", "supports": [ "pc-pattern" ], "rulesOut": [ "pc-associated", "pc-movement" ] },
+    { "diagnosis": "Cluster headache", "supports": [ "pc-pattern" ], "rulesOut": [ "neg-eye" ] },
+    { "diagnosis": "Medication-overuse headache", "supports": [], "rulesOut": [ "neg-painkillers" ] },
+    { "diagnosis": "Subarachnoid haemorrhage", "supports": [], "rulesOut": [ "neg-thunderclap" ] },
+    { "diagnosis": "Bacterial meningitis", "supports": [], "rulesOut": [ "neg-fever-neck" ] },
+    { "diagnosis": "Brain tumour", "supports": [], "rulesOut": [ "neg-morning", "neg-neuro" ] },
+    { "diagnosis": "Acute sinusitis", "supports": [], "rulesOut": [ "neg-sinus" ] },
+    { "diagnosis": "Idiopathic intracranial hypertension", "supports": [], "rulesOut": [ "neg-morning", "pc-pattern" ] },
+    { "diagnosis": "Acute angle-closure glaucoma", "supports": [], "rulesOut": [ "neg-eye" ] }
+  ]
+}

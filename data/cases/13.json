@@ -1,0 +1,55 @@
+{
+  "id": 13,
+  "title": "Burning in the chest",
+  "setting": "General practice, routine appointment in September. His wife made the appointment.",
+  "personality": "chatty-storyteller",
+  "patient": {
+    "name": "Ricardo Alves",
+    "age": 47,
+    "sex": "male",
+    "occupation": "Restaurant owner and chef"
+  },
+  "lifeStory": "Ricardo runs a small Portuguese restaurant with his wife. He works until late, eats dinner after closing at midnight and has two teenage daughters. He has put on weight since opening the restaurant.",
+  "openingComplaint": "I get this burning in my chest, especially at night. My wife made me come.",
+  "facts": [
+    { "id": "pc-burning", "category": "presenting_complaint", "text": "A burning pain behind the breastbone that rises towards his throat, mainly after big meals.", "important": true },
+    { "id": "pc-night", "category": "presenting_complaint", "text": "Worse when lying flat at night and when bending over; he now sleeps on three pillows.", "important": true },
+    { "id": "pc-sour", "category": "presenting_complaint", "text": "A sour, acid taste in his mouth, and sometimes food comes back up.", "important": true },
+    { "id": "pc-antacid", "category": "presenting_complaint", "text": "Antacid tablets help within minutes.", "important": true },
+    { "id": "pc-duration", "category": "presenting_complaint", "text": "It happens several times a week and has done for about six months." },
+    { "id": "pc-cough", "category": "presenting_complaint", "text": "A dry cough at night and a hoarse voice in the mornings." },
+    { "id": "pc-weight", "category": "presenting_complaint", "text": "He has put on 8 kg in the last two years." },
+    { "id": "neg-exertion", "category": "systems_review", "text": "It never comes on when walking, climbing stairs or carrying heavy pots, and he isn't breathless.", "important": true },
+    { "id": "neg-swallow", "category": "systems_review", "text": "Food doesn't get stuck when he swallows, and swallowing doesn't hurt." },
+    { "id": "neg-alarm", "category": "systems_review", "text": "No vomiting of blood, no black stools and no weight loss." },
+    { "id": "neg-hunger", "category": "systems_review", "text": "No gnawing pain in the upper tummy when hungry that eases with food." },
+    { "id": "neg-right-side", "category": "systems_review", "text": "No pain under the right ribs or into the back after fatty food." },
+    { "id": "neg-wheeze", "category": "systems_review", "text": "No wheeze or shortness of breath." },
+    { "id": "neg-chest-wall", "category": "systems_review", "text": "Pressing on his chest doesn't hurt, and moving his arms doesn't bring the pain on." },
+    { "id": "neg-pericardial", "category": "systems_review", "text": "No fever, and the pain doesn't change when he leans forward or breathes in deeply." },
+    { "id": "neg-anxiety", "category": "systems_review", "text": "He doesn't feel anxious or panicky with it, and has no tingling fingers." },
+    { "id": "ice-ideas", "category": "ideas_concerns_expectations", "text": "He thinks it's from tasting spicy food all evening." },
+    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "He is afraid it's his heart: his brother had a heart attack at 50.", "hidden": true, "important": true },
+    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "He wants something stronger than antacids." },
+    { "id": "pmh", "category": "past_medical_history", "text": "Slightly high cholesterol, managed with diet. Otherwise healthy." },
+    { "id": "med", "category": "medication", "text": "No regular medicines; he buys antacid tablets at the pharmacy. No ibuprofen or aspirin." },
+    { "id": "allergies", "category": "allergies", "text": "No known allergies." },
+    { "id": "fh", "category": "family_history", "text": "His brother had a heart attack at 50." },
+    { "id": "sh", "category": "social_history", "text": "Eats his main meal after midnight, drinks four coffees a day and wine with dinner most nights, and smokes five cigarettes a day.", "important": true }
+  ],
+  "diagnosis": {
+    "name": "Gastro-oesophageal reflux disease"
+  },
+  "differentials": [
+    { "diagnosis": "Gastro-oesophageal reflux disease", "correct": true, "supports": [ "pc-burning", "pc-night", "pc-sour", "pc-antacid", "pc-duration", "pc-cough", "pc-weight", "sh" ], "rulesOut": [] },
+    { "diagnosis": "Stable angina", "supports": [ "fh", "sh" ], "rulesOut": [ "neg-exertion" ] },
+    { "diagnosis": "Peptic ulcer disease", "supports": [ "pc-burning" ], "rulesOut": [ "neg-hunger", "neg-alarm" ] },
+    { "diagnosis": "Oesophageal cancer", "supports": [ "sh" ], "rulesOut": [ "neg-swallow", "neg-alarm" ] },
+    { "diagnosis": "Eosinophilic oesophagitis", "supports": [], "rulesOut": [ "neg-swallow" ] },
+    { "diagnosis": "Gallstones (biliary colic)", "supports": [], "rulesOut": [ "neg-right-side" ] },
+    { "diagnosis": "Asthma", "supports": [ "pc-cough" ], "rulesOut": [ "neg-wheeze" ] },
+    { "diagnosis": "Costochondritis", "supports": [], "rulesOut": [ "neg-chest-wall" ] },
+    { "diagnosis": "Pericarditis", "supports": [], "rulesOut": [ "neg-pericardial" ] },
+    { "diagnosis": "Anxiety-related chest pain", "supports": [], "rulesOut": [ "neg-anxiety" ] }
+  ]
+}

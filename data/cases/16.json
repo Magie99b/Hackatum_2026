@@ -1,0 +1,55 @@
+{
+  "id": 16,
+  "title": "Shaky hand and slowing down",
+  "setting": "General practice, routine appointment in April. His wife is in the waiting room.",
+  "personality": "dry-humour-downplayer",
+  "patient": {
+    "name": "Hiroshi Sato",
+    "age": 62,
+    "sex": "male",
+    "occupation": "Retired mechanical engineer"
+  },
+  "lifeStory": "Hiroshi retired two years ago and spends his time in his woodworking shed making furniture for his grandchildren. He has been married for 35 years; his wife booked the appointment.",
+  "openingComplaint": "My wife says I've slowed down, and my right hand has started shaking. I think she's exaggerating.",
+  "facts": [
+    { "id": "pc-tremor", "category": "presenting_complaint", "text": "His right hand has shaken for about a year, mostly when it rests in his lap or when he walks; it settles when he picks something up.", "important": true },
+    { "id": "pc-slow", "category": "presenting_complaint", "text": "Everything takes longer: buttons, shaving, cutting food. His handwriting has become small and cramped.", "important": true },
+    { "id": "pc-walk", "category": "presenting_complaint", "text": "He walks with smaller, shuffling steps, and his right arm doesn't swing.", "important": true },
+    { "id": "pc-stiff", "category": "presenting_complaint", "text": "His right shoulder and arm feel stiff.", "important": true },
+    { "id": "pc-face", "category": "presenting_complaint", "text": "His wife says his face shows less expression and his voice has become quieter." },
+    { "id": "pc-smell", "category": "presenting_complaint", "text": "He lost his sense of smell a few years ago." },
+    { "id": "pc-dreams", "category": "presenting_complaint", "text": "His wife says he shouts and kicks in his sleep, as if acting out dreams.", "hidden": true },
+    { "id": "pc-constipation", "category": "presenting_complaint", "text": "He has been constipated for several years." },
+    { "id": "neg-action", "category": "systems_review", "text": "His hands are steady when holding a full cup, reaching for something or with arms stretched out.", "important": true },
+    { "id": "neg-medicines", "category": "medication", "text": "He has never taken anti-sickness tablets or medicines for mental health problems.", "important": true },
+    { "id": "neg-stroke", "category": "systems_review", "text": "He has never had sudden weakness, numbness or trouble speaking; everything came on slowly." },
+    { "id": "neg-falls", "category": "systems_review", "text": "He hasn't fallen and doesn't feel unsteady." },
+    { "id": "neg-dizzy", "category": "systems_review", "text": "No dizziness or fainting when standing up, and no bladder accidents." },
+    { "id": "neg-memory", "category": "systems_review", "text": "His memory and thinking are fine, and he has never seen things that weren't there." },
+    { "id": "neg-thyroid", "category": "systems_review", "text": "No weight loss, no feeling hot and no racing heart." },
+    { "id": "neg-mood", "category": "systems_review", "text": "His mood is good and he still enjoys his woodwork." },
+    { "id": "ice-ideas", "category": "ideas_concerns_expectations", "text": "He thinks it's just age and too much coffee." },
+    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "He is afraid he'll have to give up woodworking and end up dependent on his wife.", "hidden": true, "important": true },
+    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "He hopes to be told it's nothing." },
+    { "id": "pmh", "category": "past_medical_history", "text": "A painful, stiff right shoulder last year that was treated as a frozen shoulder. Otherwise healthy." },
+    { "id": "med", "category": "medication", "text": "No regular medicines." },
+    { "id": "allergies", "category": "allergies", "text": "No known allergies." },
+    { "id": "fh", "category": "family_history", "text": "Nobody in his family has had a tremor." },
+    { "id": "sh", "category": "social_history", "text": "Never smoked, a glass of wine once or twice a week, two coffees a day." }
+  ],
+  "diagnosis": {
+    "name": "Parkinson's disease"
+  },
+  "differentials": [
+    { "diagnosis": "Parkinson's disease", "correct": true, "supports": [ "pc-tremor", "pc-slow", "pc-walk", "pc-stiff", "pc-face", "pc-smell", "pc-dreams", "pc-constipation", "pmh" ], "rulesOut": [] },
+    { "diagnosis": "Essential tremor", "supports": [ "pc-tremor" ], "rulesOut": [ "neg-action", "fh" ] },
+    { "diagnosis": "Drug-induced parkinsonism", "supports": [ "pc-tremor", "pc-slow" ], "rulesOut": [ "neg-medicines" ] },
+    { "diagnosis": "Vascular parkinsonism", "supports": [ "pc-walk" ], "rulesOut": [ "neg-stroke" ] },
+    { "diagnosis": "Progressive supranuclear palsy", "supports": [ "pc-slow" ], "rulesOut": [ "neg-falls" ] },
+    { "diagnosis": "Multiple system atrophy", "supports": [ "pc-slow" ], "rulesOut": [ "neg-dizzy" ] },
+    { "diagnosis": "Dementia with Lewy bodies", "supports": [ "pc-dreams" ], "rulesOut": [ "neg-memory" ] },
+    { "diagnosis": "Normal pressure hydrocephalus", "supports": [ "pc-walk" ], "rulesOut": [ "neg-memory", "neg-dizzy" ] },
+    { "diagnosis": "Hyperthyroidism", "supports": [ "pc-tremor" ], "rulesOut": [ "neg-thyroid" ] },
+    { "diagnosis": "Depression", "supports": [ "pc-slow", "pc-face" ], "rulesOut": [ "neg-mood" ] }
+  ]
+}

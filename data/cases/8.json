@@ -1,0 +1,54 @@
+{
+  "id": 8,
+  "title": "Sore throat and exhaustion",
+  "setting": "University health centre, same-day appointment in November.",
+  "personality": "dry-humour-downplayer",
+  "patient": {
+    "name": "Mateo Rossi",
+    "age": 19,
+    "sex": "male",
+    "occupation": "First-year engineering student"
+  },
+  "lifeStory": "Mateo moved into student halls in September. He plays rugby for the university team, goes out with friends at weekends and has a girlfriend he has been with for a year.",
+  "openingComplaint": "My throat's been killing me for over a week and I'm completely wiped out.",
+  "facts": [
+    { "id": "pc-throat", "category": "presenting_complaint", "text": "Very sore throat for eight days; swallowing hurts.", "important": true },
+    { "id": "pc-fatigue", "category": "presenting_complaint", "text": "Exhausted, sleeping 12 hours a day and can't get through his lectures.", "important": true },
+    { "id": "pc-fever", "category": "presenting_complaint", "text": "Fever up to 38.5 °C on and off for a week.", "important": true },
+    { "id": "pc-glands", "category": "presenting_complaint", "text": "Swollen, tender glands on both sides of his neck, including at the back of the neck.", "important": true },
+    { "id": "pc-onset", "category": "presenting_complaint", "text": "It started slowly: he felt tired and achy for a few days before the throat got sore." },
+    { "id": "pc-rash", "category": "presenting_complaint", "text": "An itchy red rash all over his body appeared the day after he started amoxicillin." },
+    { "id": "pc-left-side", "category": "presenting_complaint", "text": "A dull ache under his left ribs, on and off." },
+    { "id": "med-amox", "category": "medication", "text": "A walk-in clinic gave him amoxicillin three days ago. His throat is no better on it.", "important": true },
+    { "id": "sh-girlfriend", "category": "social_history", "text": "His girlfriend was ill with a sore throat and tiredness for several weeks last month.", "hidden": true },
+    { "id": "sh-rugby", "category": "social_history", "text": "Plays rugby twice a week and has a match on Saturday.", "important": true },
+    { "id": "neg-cough", "category": "systems_review", "text": "No cough and no runny nose." },
+    { "id": "neg-mouth", "category": "systems_review", "text": "His voice is normal, he can open his mouth fully, he isn't drooling and the swelling isn't on one side only." },
+    { "id": "neg-sex", "category": "social_history", "text": "His girlfriend has been his only partner for the past year, and he has never injected drugs." },
+    { "id": "neg-b-symptoms", "category": "systems_review", "text": "No drenching night sweats and no weight loss; the glands came up only with this illness." },
+    { "id": "neg-bleeding", "category": "systems_review", "text": "No unusual bruising, nosebleeds or bleeding gums." },
+    { "id": "neg-cat", "category": "social_history", "text": "No cats at home and he doesn't eat undercooked meat." },
+    { "id": "ice-ideas", "category": "ideas_concerns_expectations", "text": "He thinks it's tonsillitis or 'man flu'." },
+    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "He is worried about missing his exams and doesn't want to let the team down on Saturday.", "hidden": true, "important": true },
+    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "He wants stronger antibiotics." },
+    { "id": "pmh", "category": "past_medical_history", "text": "Healthy. Broke his collarbone playing rugby at 15." },
+    { "id": "allergies", "category": "allergies", "text": "He wonders if he is now allergic to amoxicillin because of the rash." },
+    { "id": "fh", "category": "family_history", "text": "Nothing relevant that he knows of." },
+    { "id": "sh-habits", "category": "social_history", "text": "Drinks at weekends, doesn't smoke, no recreational drugs." }
+  ],
+  "diagnosis": {
+    "name": "Infectious mononucleosis (glandular fever)"
+  },
+  "differentials": [
+    { "diagnosis": "Infectious mononucleosis (glandular fever)", "correct": true, "supports": [ "pc-throat", "pc-fatigue", "pc-fever", "pc-glands", "pc-onset", "pc-rash", "pc-left-side", "med-amox", "sh-girlfriend" ], "rulesOut": [] },
+    { "diagnosis": "Streptococcal tonsillitis", "supports": [ "pc-throat", "pc-fever" ], "rulesOut": [ "pc-onset", "med-amox" ] },
+    { "diagnosis": "Peritonsillar abscess (quinsy)", "supports": [ "pc-throat" ], "rulesOut": [ "neg-mouth" ] },
+    { "diagnosis": "Acute HIV infection", "supports": [ "pc-fever", "pc-glands" ], "rulesOut": [ "neg-sex" ] },
+    { "diagnosis": "Influenza", "supports": [ "pc-fever", "pc-fatigue" ], "rulesOut": [ "neg-cough" ] },
+    { "diagnosis": "Viral pharyngitis with a common cold", "supports": [ "pc-throat" ], "rulesOut": [ "neg-cough" ] },
+    { "diagnosis": "Lymphoma", "supports": [ "pc-glands", "pc-fatigue" ], "rulesOut": [ "neg-b-symptoms" ] },
+    { "diagnosis": "Acute leukaemia", "supports": [ "pc-fatigue", "pc-fever" ], "rulesOut": [ "neg-bleeding" ] },
+    { "diagnosis": "Amoxicillin allergy", "supports": [], "rulesOut": [ "pc-onset" ] },
+    { "diagnosis": "Toxoplasmosis", "supports": [ "pc-glands" ], "rulesOut": [ "neg-cat" ] }
+  ]
+}

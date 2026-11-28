@@ -1,0 +1,51 @@
+{
+  "id": 11,
+  "title": "Burning when passing urine",
+  "setting": "General practice, same-day appointment in July.",
+  "personality": "matter-of-fact",
+  "patient": {
+    "name": "Grace Mensah",
+    "age": 34,
+    "sex": "female",
+    "occupation": "Civil engineer"
+  },
+  "lifeStory": "Grace has been married for five years and cycles to work every day. She and her husband are thinking about starting a family next year. She has a work trip abroad in three days.",
+  "openingComplaint": "It burns like mad when I pee, and I'm going every half hour.",
+  "facts": [
+    { "id": "pc-burning", "category": "presenting_complaint", "text": "Burning and stinging when passing urine, which started two days ago.", "important": true },
+    { "id": "pc-frequency", "category": "presenting_complaint", "text": "She needs to pass small amounts of urine very often and urgently, and gets up three times at night.", "important": true },
+    { "id": "pc-lower-pain", "category": "presenting_complaint", "text": "A dull ache low in the middle of her tummy, above the pubic bone.", "important": true },
+    { "id": "pc-urine", "category": "presenting_complaint", "text": "Her urine is cloudy and smells strong; once it looked slightly pink." },
+    { "id": "neg-fever", "category": "systems_review", "text": "No fever, chills or shivering.", "important": true },
+    { "id": "neg-loin", "category": "systems_review", "text": "No pain in her back or sides below the ribs, and no vomiting.", "important": true },
+    { "id": "neg-discharge", "category": "systems_review", "text": "No unusual vaginal discharge, itching or soreness." },
+    { "id": "neg-partner", "category": "social_history", "text": "One steady partner, her husband, for five years; no new partners." },
+    { "id": "neg-colic", "category": "systems_review", "text": "The pain doesn't come in waves from her side towards her groin." },
+    { "id": "neg-chronic", "category": "presenting_complaint", "text": "She has never had bladder pain for months; this started suddenly two days ago." },
+    { "id": "neg-thirst", "category": "systems_review", "text": "She isn't unusually thirsty and hasn't lost weight." },
+    { "id": "neg-pregnancy", "category": "past_medical_history", "text": "Her last period two weeks ago was normal, and she has a copper coil." },
+    { "id": "ice-ideas", "category": "ideas_concerns_expectations", "text": "She thinks she didn't drink enough water on a hot cycling weekend." },
+    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "She is worried the infection could spread to her kidneys, as happened to her mother.", "hidden": true, "important": true },
+    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "She wants it treated quickly because of her work trip." },
+    { "id": "pmh", "category": "past_medical_history", "text": "Had the same burning once at 22, and it cleared with tablets. Otherwise healthy." },
+    { "id": "med", "category": "medication", "text": "Copper coil. She has been drinking cranberry juice." },
+    { "id": "allergies", "category": "allergies", "text": "Penicillin gave her a rash as a child.", "important": true },
+    { "id": "fh", "category": "family_history", "text": "Her mother was once in hospital with a kidney infection." },
+    { "id": "sh", "category": "social_history", "text": "Doesn't smoke, drinks little alcohol, cycles daily." }
+  ],
+  "diagnosis": {
+    "name": "Acute cystitis (lower urinary tract infection)"
+  },
+  "differentials": [
+    { "diagnosis": "Acute cystitis (lower urinary tract infection)", "correct": true, "supports": [ "pc-burning", "pc-frequency", "pc-lower-pain", "pc-urine", "pmh" ], "rulesOut": [] },
+    { "diagnosis": "Acute pyelonephritis", "supports": [ "pc-burning", "pc-urine" ], "rulesOut": [ "neg-fever", "neg-loin" ] },
+    { "diagnosis": "Vulvovaginal candidiasis (thrush)", "supports": [ "pc-burning" ], "rulesOut": [ "neg-discharge" ] },
+    { "diagnosis": "Bacterial vaginosis", "supports": [], "rulesOut": [ "neg-discharge" ] },
+    { "diagnosis": "Chlamydia urethritis", "supports": [ "pc-burning" ], "rulesOut": [ "neg-partner" ] },
+    { "diagnosis": "Kidney stone (renal colic)", "supports": [ "pc-urine" ], "rulesOut": [ "neg-colic" ] },
+    { "diagnosis": "Interstitial cystitis (bladder pain syndrome)", "supports": [ "pc-lower-pain", "pc-frequency" ], "rulesOut": [ "neg-chronic" ] },
+    { "diagnosis": "Overactive bladder", "supports": [ "pc-frequency" ], "rulesOut": [ "neg-chronic", "pc-burning" ] },
+    { "diagnosis": "Diabetes mellitus", "supports": [ "pc-frequency" ], "rulesOut": [ "neg-thirst" ] },
+    { "diagnosis": "Ectopic pregnancy", "supports": [ "pc-lower-pain" ], "rulesOut": [ "neg-pregnancy" ] }
+  ]
+}

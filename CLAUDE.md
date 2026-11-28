@@ -35,6 +35,7 @@ The format lives in `src/lib/case.ts`.
   - `rulesOut`: facts that make it unlikely enough that an examiner would expect the student to drop it. Only findings the student can ask about, never a fact that just names a known diagnosis.
   - Wrong diagnoses are clearly distinct from the true one: not a subtype, complication or synonym, and not something the patient already has.
 - **The loader checks every table** (`differentialProblems()` in `case.ts`): exactly one entry has `"correct": true`, its name equals `diagnosis.name` and nothing rules it out; every wrong diagnosis has at least one `rulesOut` fact (otherwise the path can't reach its end); all IDs exist; no fact both supports and rules out the same diagnosis. A case that fails is left off the start page and the error is logged.
+- **Set the case before the diagnosis is known**, so the student has to work it out: no fact may name the diagnosis, and the patient's history only contains what happened before this visit. All 20 cases follow this. Keep a case coherent: dates must fit the patient's age, and medicines, history and household must match each other.
 - **Adding a case:** write the facts, then generate the differential table with an AI assistant following the rules above. Where no existing fact rules a wrong diagnosis out, add a pertinent negative to `facts`.
 
 Other fields:
@@ -176,7 +177,7 @@ Each track only depends on the case card format, so work in one track doesn't bl
 | Track | Sprint 1 (done) | Sprint 2 (done) | Later |
 |---|---|---|---|
 | **Chat UI** | Chat window, streaming, stop button, nice design | Score panel (overall, history, communication criteria), diagnostic path drawn as a tree | |
-| **Patient & prompt** | 7 hand-written case cards + 4 personalities + the rules | Pertinent negatives added to every case (`neg-` facts) | More personalities; research how real patients behave |
+| **Patient & prompt** | 7 hand-written case cards + 4 personalities + the rules | Pertinent negatives added to every case (`neg-` facts); 15 new cases (6–20, ages 6–88); all 20 cases set at the visit before the diagnosis | More personalities; research how real patients behave |
 | **Diagnosis & feedback** | Pick from a list → right/wrong | Fact detection with turns, communication rubric scoring, overall score, differential tables (9 wrong diagnoses, AI-generated), automaton + feedback text | |
 | **Breaking bad news** | — | — | 1 case with a serious diagnosis + SPIKES/NURSE feedback |
 | **Data** | — | — | — |

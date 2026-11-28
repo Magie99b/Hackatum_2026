@@ -1,0 +1,53 @@
+{
+  "id": 9,
+  "title": "Bloating and loose stools",
+  "setting": "General practice, routine appointment in March.",
+  "personality": "chatty-storyteller",
+  "patient": {
+    "name": "Lina Haddad",
+    "age": 24,
+    "sex": "female",
+    "occupation": "Barista"
+  },
+  "lifeStory": "Lina works full-time in a busy café and is saving up to open her own. She shares a flat with a friend, loves cooking Lebanese food from her mother's recipes and goes climbing at weekends.",
+  "openingComplaint": "My stomach's been a disaster for months. I'm bloated, gassy, and sometimes I have to run to the loo.",
+  "facts": [
+    { "id": "pc-symptoms", "category": "presenting_complaint", "text": "Bloating, a rumbling tummy, lots of wind and cramping, followed by loose, watery stools.", "important": true },
+    { "id": "pc-timing", "category": "presenting_complaint", "text": "It comes on 30 minutes to two hours after a milky coffee, ice cream or cereal with milk.", "important": true },
+    { "id": "pc-holiday", "category": "presenting_complaint", "text": "On a holiday where she drank black coffee and had no milk for a week, she felt completely fine.", "important": true },
+    { "id": "pc-duration", "category": "presenting_complaint", "text": "It built up over the last six months, since she started tasting lots of milk drinks at work.", "important": true },
+    { "id": "pc-cheese", "category": "presenting_complaint", "text": "Hard cheese and yoghurt cause little or no trouble." },
+    { "id": "neg-blood", "category": "systems_review", "text": "No blood or mucus in her stools.", "important": true },
+    { "id": "neg-weight", "category": "systems_review", "text": "Her weight is steady and her appetite is good." },
+    { "id": "neg-night", "category": "systems_review", "text": "She never wakes at night with pain or diarrhoea." },
+    { "id": "neg-wheat", "category": "systems_review", "text": "Bread and pasta never cause problems, and she has no mouth ulcers or itchy rash." },
+    { "id": "neg-infection", "category": "systems_review", "text": "No fever, no travel abroad in the past year, and nobody around her has been ill." },
+    { "id": "neg-stress", "category": "presenting_complaint", "text": "On days without milk her bowels are completely normal, and stress at work doesn't set it off." },
+    { "id": "neg-hives", "category": "systems_review", "text": "No hives, lip swelling, wheeze or itching after milk." },
+    { "id": "neg-thyroid", "category": "systems_review", "text": "No shaking hands, racing heart or feeling hot all the time." },
+    { "id": "neg-upper", "category": "systems_review", "text": "No heartburn or vomiting, and no pain under the right ribs after fatty meals." },
+    { "id": "ice-ideas", "category": "ideas_concerns_expectations", "text": "She read online that it could be gluten or IBS." },
+    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "She is secretly afraid it could be bowel cancer like her aunt had, and that she might have to give up her job.", "hidden": true, "important": true },
+    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "She wants tests and a clear answer." },
+    { "id": "pmh", "category": "past_medical_history", "text": "Tonsils taken out as a child. Otherwise healthy." },
+    { "id": "med", "category": "medication", "text": "Combined contraceptive pill. Loperamide now and then before long shifts." },
+    { "id": "allergies", "category": "allergies", "text": "No known allergies." },
+    { "id": "fh", "category": "family_history", "text": "Her mother also avoids milk because it upsets her stomach. An aunt had bowel cancer at 68.", "important": true },
+    { "id": "sh", "category": "social_history", "text": "Doesn't smoke, drinks a glass of wine at weekends, climbs twice a week." }
+  ],
+  "diagnosis": {
+    "name": "Lactose intolerance"
+  },
+  "differentials": [
+    { "diagnosis": "Lactose intolerance", "correct": true, "supports": [ "pc-symptoms", "pc-timing", "pc-holiday", "pc-duration", "pc-cheese", "fh" ], "rulesOut": [] },
+    { "diagnosis": "Irritable bowel syndrome", "supports": [ "pc-symptoms" ], "rulesOut": [ "neg-stress" ] },
+    { "diagnosis": "Coeliac disease", "supports": [ "pc-symptoms" ], "rulesOut": [ "neg-wheat", "neg-weight" ] },
+    { "diagnosis": "Cow's milk protein allergy", "supports": [ "pc-timing" ], "rulesOut": [ "neg-hives" ] },
+    { "diagnosis": "Crohn's disease", "supports": [ "pc-symptoms" ], "rulesOut": [ "neg-blood", "neg-night", "neg-weight" ] },
+    { "diagnosis": "Infectious gastroenteritis", "supports": [], "rulesOut": [ "neg-infection", "pc-duration" ] },
+    { "diagnosis": "Giardiasis", "supports": [ "pc-symptoms" ], "rulesOut": [ "neg-infection" ] },
+    { "diagnosis": "Colorectal cancer", "supports": [ "fh" ], "rulesOut": [ "neg-blood", "neg-weight" ] },
+    { "diagnosis": "Hyperthyroidism", "supports": [], "rulesOut": [ "neg-thyroid" ] },
+    { "diagnosis": "Gallstones (biliary colic)", "supports": [], "rulesOut": [ "neg-upper" ] }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": 14,
+  "title": "Painful toe",
+  "setting": "General practice, same-day appointment on a Monday in June. He hobbled in with a walking stick.",
+  "personality": "matter-of-fact",
+  "patient": {
+    "name": "Kofi Asante",
+    "age": 53,
+    "sex": "male",
+    "occupation": "Taxi driver"
+  },
+  "lifeStory": "Kofi has driven a taxi for 20 years and works long shifts. He is married with three grown-up children and was at his nephew's wedding on Saturday.",
+  "openingComplaint": "My big toe woke me up in the night. It's so painful I couldn't put a sock on.",
+  "facts": [
+    { "id": "pc-joint", "category": "presenting_complaint", "text": "The joint at the base of his right big toe became extremely painful overnight; the pain was at its worst within 12 hours.", "important": true },
+    { "id": "pc-signs", "category": "presenting_complaint", "text": "The joint is red, hot, shiny and swollen, and even the bedsheet touching it hurts.", "important": true },
+    { "id": "pc-trigger", "category": "presenting_complaint", "text": "It started the night after a wedding with lots of beer and red meat.", "important": true },
+    { "id": "pc-previous", "category": "presenting_complaint", "text": "A milder attack in the same toe two years ago settled within a week.", "important": true },
+    { "id": "pc-walking", "category": "presenting_complaint", "text": "He can barely walk on it." },
+    { "id": "neg-injury", "category": "systems_review", "text": "He didn't injure, stub or twist the toe." },
+    { "id": "neg-fever", "category": "systems_review", "text": "No fever or chills and he feels well otherwise.", "important": true },
+    { "id": "neg-skin", "category": "systems_review", "text": "No cut, wound, ingrown toenail or insect bite on the foot; the redness is only around the joint." },
+    { "id": "neg-between-attacks", "category": "presenting_complaint", "text": "Between the two attacks the toe was completely normal and painless, with no bump." },
+    { "id": "neg-other-joints", "category": "systems_review", "text": "No other joints are painful or swollen, and he has no back pain." },
+    { "id": "neg-reactive", "category": "systems_review", "text": "No diarrhoea in the past weeks and no burning when passing urine." },
+    { "id": "neg-psoriasis", "category": "systems_review", "text": "No scaly skin patches and his nails are normal." },
+    { "id": "neg-diabetes", "category": "past_medical_history", "text": "No diabetes; his sugar test last year was normal and his feet have normal feeling." },
+    { "id": "ice-ideas", "category": "ideas_concerns_expectations", "text": "He thinks he twisted it dancing at the wedding." },
+    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "He can't drive his taxi with this foot and is worried about losing a week's earnings.", "hidden": true, "important": true },
+    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "He wants strong painkillers so he can work." },
+    { "id": "pmh", "category": "past_medical_history", "text": "High blood pressure for six years. Passed a kidney stone five years ago. Overweight." },
+    { "id": "med", "category": "medication", "text": "Bendroflumethiazide (a water tablet) 2.5 mg each morning for his blood pressure.", "important": true },
+    { "id": "allergies", "category": "allergies", "text": "No known allergies." },
+    { "id": "fh", "category": "family_history", "text": "His father had attacks of 'bad toes' too." },
+    { "id": "sh", "category": "social_history", "text": "Drinks three or four pints most weekends, eats a lot of red meat and sugary drinks. Doesn't smoke." }
+  ],
+  "diagnosis": {
+    "name": "Gout"
+  },
+  "differentials": [
+    { "diagnosis": "Gout", "correct": true, "supports": [ "pc-joint", "pc-signs", "pc-trigger", "pc-previous", "med", "pmh", "fh", "sh" ], "rulesOut": [] },
+    { "diagnosis": "Septic arthritis", "supports": [ "pc-signs" ], "rulesOut": [ "neg-fever" ] },
+    { "diagnosis": "Cellulitis", "supports": [ "pc-signs" ], "rulesOut": [ "neg-skin", "neg-fever" ] },
+    { "diagnosis": "Infected ingrown toenail (paronychia)", "supports": [], "rulesOut": [ "neg-skin" ] },
+    { "diagnosis": "Fracture of the big toe", "supports": [ "pc-walking" ], "rulesOut": [ "neg-injury" ] },
+    { "diagnosis": "Osteoarthritis of the big toe", "supports": [], "rulesOut": [ "neg-between-attacks" ] },
+    { "diagnosis": "Rheumatoid arthritis", "supports": [], "rulesOut": [ "neg-other-joints" ] },
+    { "diagnosis": "Reactive arthritis", "supports": [], "rulesOut": [ "neg-reactive" ] },
+    { "diagnosis": "Psoriatic arthritis", "supports": [], "rulesOut": [ "neg-psoriasis" ] },
+    { "diagnosis": "Charcot foot (diabetic neuroarthropathy)", "supports": [ "pc-signs" ], "rulesOut": [ "neg-diabetes" ] }
+  ]
+}

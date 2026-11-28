@@ -1,0 +1,54 @@
+{
+  "id": 6,
+  "title": "Earache in a young child",
+  "setting": "General practice, same-day appointment in January. His father has come with him and helps answer the questions.",
+  "personality": "anxious-worrier",
+  "patient": {
+    "name": "Leo Martins",
+    "age": 6,
+    "sex": "male",
+    "occupation": "Primary school pupil (year 1)"
+  },
+  "lifeStory": "Leo lives with his parents and his older sister. He loves dinosaurs and football in the playground. His father works from home and took the morning off to bring him in.",
+  "openingComplaint": "My ear hurts really bad. It hurt all night and I couldn't sleep.",
+  "facts": [
+    { "id": "pc-pain", "category": "presenting_complaint", "text": "Pain in the right ear since yesterday evening. It woke him in the night crying.", "important": true },
+    { "id": "pc-cold", "category": "presenting_complaint", "text": "He had a runny nose and a cough for four days before the ear pain started.", "important": true },
+    { "id": "pc-fever", "category": "presenting_complaint", "text": "Fever up to 38.9 °C last night; paracetamol brought it down.", "important": true },
+    { "id": "pc-hearing", "category": "presenting_complaint", "text": "Sounds on the right side seem muffled to him.", "important": true },
+    { "id": "pc-rubbing", "category": "presenting_complaint", "text": "He keeps holding and rubbing his right ear." },
+    { "id": "pc-appetite", "category": "presenting_complaint", "text": "He is eating less than usual but drinking normally." },
+    { "id": "neg-discharge", "category": "systems_review", "text": "No fluid or pus has come out of the ear.", "important": true },
+    { "id": "neg-water", "category": "social_history", "text": "He hasn't been swimming and hasn't had water in his ear recently." },
+    { "id": "neg-outer-ear", "category": "systems_review", "text": "Pulling the earlobe or pressing in front of the ear doesn't make the pain worse." },
+    { "id": "neg-behind-ear", "category": "systems_review", "text": "No swelling, redness or pain behind the ear, and the ear doesn't stick out.", "important": true },
+    { "id": "neg-foreign-body", "category": "systems_review", "text": "Nothing has been put in his ear and he hasn't knocked his ear or head." },
+    { "id": "neg-throat", "category": "systems_review", "text": "His throat isn't very sore and he swallows normally." },
+    { "id": "neg-teeth", "category": "systems_review", "text": "No toothache and no new back teeth coming through." },
+    { "id": "neg-neck", "category": "systems_review", "text": "No stiff neck, no rash and he isn't drowsy; between doses of paracetamol he plays normally." },
+    { "id": "ice-ideas", "category": "ideas_concerns_expectations", "text": "His father thinks the cold has 'gone into his ear'." },
+    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "His father worries that Leo could lose his hearing, because Leo's sister needed grommets.", "hidden": true, "important": true },
+    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "His father wants something for the pain and asks whether Leo needs antibiotics." },
+    { "id": "pmh", "category": "past_medical_history", "text": "One bout of earache with a cold at age 3 that cleared quickly. Otherwise healthy, born at term." },
+    { "id": "pmh-vaccines", "category": "past_medical_history", "text": "All childhood vaccinations are up to date." },
+    { "id": "med", "category": "medication", "text": "Paracetamol syrup last night and this morning. No regular medicines." },
+    { "id": "allergies", "category": "allergies", "text": "No known allergies." },
+    { "id": "fh", "category": "family_history", "text": "His older sister had earache again and again and needed small tubes (grommets) put in her ears at age 5." },
+    { "id": "sh-home", "category": "social_history", "text": "Lives with his parents and sister. Several children in his class have colds. Nobody smokes at home." }
+  ],
+  "diagnosis": {
+    "name": "Acute otitis media"
+  },
+  "differentials": [
+    { "diagnosis": "Acute otitis media", "correct": true, "supports": [ "pc-pain", "pc-cold", "pc-fever", "pc-hearing", "pc-rubbing" ], "rulesOut": [] },
+    { "diagnosis": "Otitis externa", "supports": [ "pc-pain" ], "rulesOut": [ "neg-water", "neg-outer-ear", "neg-discharge" ] },
+    { "diagnosis": "Mastoiditis", "supports": [ "pc-pain", "pc-fever" ], "rulesOut": [ "neg-behind-ear" ] },
+    { "diagnosis": "Otitis media with effusion (glue ear)", "supports": [ "pc-hearing" ], "rulesOut": [ "pc-pain", "pc-fever" ] },
+    { "diagnosis": "Foreign body in the ear canal", "supports": [ "pc-hearing" ], "rulesOut": [ "neg-foreign-body" ] },
+    { "diagnosis": "Tonsillitis with referred ear pain", "supports": [ "pc-fever" ], "rulesOut": [ "neg-throat" ] },
+    { "diagnosis": "Dental abscess with referred ear pain", "supports": [], "rulesOut": [ "neg-teeth" ] },
+    { "diagnosis": "Bacterial meningitis", "supports": [ "pc-fever" ], "rulesOut": [ "neg-neck" ] },
+    { "diagnosis": "Earwax impaction", "supports": [ "pc-hearing" ], "rulesOut": [ "pc-fever" ] },
+    { "diagnosis": "Cholesteatoma", "supports": [ "pc-hearing" ], "rulesOut": [ "neg-discharge", "pmh" ] }
+  ]
+}

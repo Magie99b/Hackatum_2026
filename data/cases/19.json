@@ -1,0 +1,53 @@
+{
+  "id": 19,
+  "title": "Sudden back pain",
+  "setting": "General practice, routine appointment in May. Her daughter drove her.",
+  "personality": "anxious-worrier",
+  "patient": {
+    "name": "Elena Petrova",
+    "age": 79,
+    "sex": "female",
+    "occupation": "Retired seamstress"
+  },
+  "lifeStory": "Elena is a widow and lives alone in a ground-floor flat. Her daughter visits twice a week. She loves her balcony plants and sewing clothes for her great-grandchildren, but eats little since her husband died.",
+  "openingComplaint": "My back suddenly hurt terribly when I lifted a pot of soil last week. And my daughter says I'm getting smaller.",
+  "facts": [
+    { "id": "pc-back", "category": "presenting_complaint", "text": "A sudden, sharp pain in the middle of her back ten days ago as she lifted a heavy plant pot. It is slowly easing.", "important": true },
+    { "id": "pc-location", "category": "presenting_complaint", "text": "The pain is right in the middle of her spine, not in the muscles to either side." },
+    { "id": "pc-movement", "category": "presenting_complaint", "text": "Moving and standing make it worse; lying down helps." },
+    { "id": "pc-height", "category": "presenting_complaint", "text": "She has lost about 4 cm in height; her trousers are too long now and her back is more rounded.", "important": true },
+    { "id": "pc-wrist", "category": "past_medical_history", "text": "She broke her wrist three years ago when she tripped on a doorstep.", "important": true },
+    { "id": "pmh-menopause", "category": "past_medical_history", "text": "Her periods stopped at 44, and she never took hormone replacement.", "important": true },
+    { "id": "med-steroids", "category": "medication", "text": "Over the last two years she has taken several courses of steroid tablets for chest infections.", "important": true },
+    { "id": "sh-diet", "category": "social_history", "text": "She is thin, eats little, has little dairy and rarely goes outside. She smoked for 30 years and stopped 10 years ago." },
+    { "id": "neg-neuro", "category": "systems_review", "text": "No numbness, tingling or weakness in her legs, and no problems with her bladder or bowels.", "important": true },
+    { "id": "neg-cancer", "category": "systems_review", "text": "No weight loss recently, no night sweats, no lumps, no pain that is worse at night, and she has never had cancer." },
+    { "id": "neg-fever", "category": "systems_review", "text": "No fever and no recent infections." },
+    { "id": "neg-radiating", "category": "systems_review", "text": "The pain doesn't go round to the front or down her legs." },
+    { "id": "neg-long-term", "category": "systems_review", "text": "Before this her back was fine, and she has never had long-standing morning stiffness." },
+    { "id": "neg-abdomen", "category": "systems_review", "text": "No tummy pain, no pulsing feeling in her tummy, and no dizziness or fainting." },
+    { "id": "neg-urine", "category": "systems_review", "text": "No burning when passing urine and no pain in her sides." },
+    { "id": "ice-ideas", "category": "ideas_concerns_expectations", "text": "She thinks she pulled a muscle." },
+    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "She is terrified of breaking her hip and ending up in a nursing home, as her mother did.", "hidden": true, "important": true },
+    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "She wants stronger painkillers." },
+    { "id": "pmh", "category": "past_medical_history", "text": "Chronic bronchitis. High blood pressure." },
+    { "id": "med", "category": "medication", "text": "Ramipril, an inhaler, and paracetamol for the back pain." },
+    { "id": "allergies", "category": "allergies", "text": "No known allergies." },
+    { "id": "fh", "category": "family_history", "text": "Her mother broke her hip at 75 and had a hunched back." }
+  ],
+  "diagnosis": {
+    "name": "Osteoporosis with vertebral fracture"
+  },
+  "differentials": [
+    { "diagnosis": "Osteoporosis with vertebral fracture", "correct": true, "supports": [ "pc-back", "pc-location", "pc-height", "pc-wrist", "pmh-menopause", "med-steroids", "sh-diet", "fh" ], "rulesOut": [] },
+    { "diagnosis": "Muscle strain", "supports": [ "pc-back", "pc-movement" ], "rulesOut": [ "pc-location" ] },
+    { "diagnosis": "Spinal metastases", "supports": [ "pc-back" ], "rulesOut": [ "neg-cancer" ] },
+    { "diagnosis": "Multiple myeloma", "supports": [ "pc-back" ], "rulesOut": [ "neg-cancer" ] },
+    { "diagnosis": "Spinal cord compression", "supports": [ "pc-back" ], "rulesOut": [ "neg-neuro" ] },
+    { "diagnosis": "Discitis (spinal infection)", "supports": [ "pc-back" ], "rulesOut": [ "neg-fever" ] },
+    { "diagnosis": "Lumbar disc prolapse", "supports": [ "pc-movement" ], "rulesOut": [ "neg-radiating" ] },
+    { "diagnosis": "Ankylosing spondylitis", "supports": [], "rulesOut": [ "neg-long-term" ] },
+    { "diagnosis": "Abdominal aortic aneurysm", "supports": [ "pc-back" ], "rulesOut": [ "neg-abdomen" ] },
+    { "diagnosis": "Pyelonephritis", "supports": [], "rulesOut": [ "neg-urine", "neg-fever" ] }
+  ]
+}
