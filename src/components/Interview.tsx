@@ -39,6 +39,7 @@ export function Interview({ patientCase, diagnosisOptions }: Props) {
   const [diagnosisOpen, setDiagnosisOpen] = useState(false);
   const [finished, setFinished] = useState(false);
   const [speak, setSpeak] = useState(true);
+  const [provider, setProvider] = useState<"gemini" | "openai">("gemini");
 
   const { messages, sendMessage, status, stop, error } = useChat({
     transport: new DefaultChatTransport({
@@ -52,11 +53,11 @@ export function Interview({ patientCase, diagnosisOptions }: Props) {
 
 
   // The student may interrupt: a new message stops the reply and the audio.
-  async function handleSend(text: string) {
-    cancel();
-    if (isReplying) await stop();
-    sendMessage({ text });
-  }
+    async function handleSend(text: string) {
+      cancel();
+      if (isReplying) await stop();
+      sendMessage({ text }, { body: { provider } });
+    }
 
     return (
     <div className="flex h-screen bg-white">
@@ -91,6 +92,13 @@ export function Interview({ patientCase, diagnosisOptions }: Props) {
             </h1>
           </div>
           <div className="flex items-center gap-3">
+            <button
+              onClick={() => setProvider((p) => (p === "gemini" ? "openai" : "gemini"))}
+              disabled={isReplying}
+              className="text-sm text-[#002466]/70 hover:underline disabled:opacity-50"
+            >
+              Model: {provider === "gemini" ? "Gemini" : "OpenAI"}
+            </button>
             <button
               onClick={() => { if (speak) cancel(); setSpeak((s) => !s); }}
               className="text-sm text-[#002466]/70 hover:underline"
