@@ -20,8 +20,8 @@ export const SCORING_MODEL_ID = process.env.SCORING_MODEL ?? PATIENT_MODEL_ID;
  */
 export const PATIENT_MAX_OUTPUT_TOKENS = 1024;
 
-/** Includes room for Gemini thinking tokens alongside JSON scoring output. */
-export const SCORING_MAX_OUTPUT_TOKENS = 2048;
+/** Room for thinking tokens plus the JSON (one entry per fact, ~30 facts per case). */
+export const SCORING_MAX_OUTPUT_TOKENS = 4096;
 
 /** Upper bound on conversation length sent to the API, to cap cost per request. */
 export const MAX_MESSAGES = 80;
@@ -57,11 +57,14 @@ export function patientConfig(systemInstruction: string, abortSignal: AbortSigna
 }
 
 /** Config for post-interview fact & communication scoring as structured JSON. */
-export function scoringConfig(systemInstruction: string): GenerateContentConfig {
+export function scoringConfig(systemInstruction: string, responseJsonSchema: object): GenerateContentConfig {
   return {
     systemInstruction,
     maxOutputTokens: SCORING_MAX_OUTPUT_TOKENS,
     responseMimeType: "application/json",
+    // A schema guarantees valid JSON in the expected shape; without it the model
+    // occasionally wrote things like `"turn":,` and the whole answer was lost.
+    responseJsonSchema,
     thinkingConfig: thinkingConfigFor(SCORING_MODEL_ID),
     httpOptions: {
       timeout: 30_000,

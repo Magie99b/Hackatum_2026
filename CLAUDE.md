@@ -6,7 +6,7 @@
 The problem it solves: there are only a few training patients (paid professional actors) but many students.
 The app is for students **internationally**, so don't build anything specific to one country or school system into the core. Country- or school-specific criteria are configuration, not code.
 
-- **Status:** Sprint 1 done (chat with AI-generated patients + diagnosis right/wrong + user interface). **Sprint 2** in progress: interview scoring is done (history checklist, communication rubric, overall score); the differential comparison is next.
+- **Status:** Sprint 1 done (chat with AI-generated patients + diagnosis right/wrong + user interface). **Sprint 2** done: interview scoring (history checklist, communication rubric, overall score) and the diagnostic path (differential tables, automaton, path drawing).
 - **Goal right now:** when a student picks the wrong diagnosis, show them which facts they missed or overlooked that would have led to the right one.
 - **Way of working:** small sprints. Every sprint ends with something that runs and can be shown. **Cut scope early.** Simple and working beats complete.
 
@@ -16,7 +16,7 @@ The app is for students **internationally**, so don't build anything specific to
 Case card (JSON)  +  Personality (.txt)  →  System prompt  →  Chat with AI patient  →  Student picks diagnosis  →  Feedback
 ```
 
-1. **Case card**: one patient: demographics, symptoms, past illnesses, medication, a short life story (job, family, habits such as smoking), the true diagnosis and a differential table (see Scoring system). Hand-written at first, generated from Synthea later. The differential table is always written by hand and reviewed.
+1. **Case card**: one patient: demographics, symptoms, past illnesses, medication, a short life story (job, family, habits such as smoking), the true diagnosis and a differential table (see Scoring system). Hand-written at first, generated from Synthea later. The differential table is generated from the case's facts with an AI assistant when the case is created (not at runtime) and is not reviewed separately.
 2. **Personality**: a plain `.txt` file describing how the patient talks and behaves, e.g. anxious, chatty, someone who downplays everything, or dry humour combined with downplaying. A form for creating these comes later.
 3. **System prompt**: built from case card + personality + the fixed behaviour rules below.
 4. **Chat**: the student interviews the patient and the replies stream in.
@@ -26,18 +26,22 @@ Case card (JSON)  +  Personality (.txt)  →  System prompt  →  Chat with AI p
 
 ### Case card: facts and differentials
 
-- **Every fact has an ID** (`f1`, `f2`, …) and a patient-language text, e.g. `f3: "It gets worse when I climb the stairs"`. Scoring and evals refer to facts only by ID.
-- **Pertinent negatives are facts too**: things the patient does *not* have that matter for the diagnosis, e.g. `f9: "No, I haven't had a fever"`. They let the student rule out wrong diagnoses, and the patient never has to invent an answer.
-- **Differential table** (`differentials`): the true diagnosis plus 3–4 plausible wrong ones. These are also the answer options shown to the student. For each diagnosis, the table lists which fact IDs **support** it and which **rule it out**.
-- **`reviewed`**: `true` only after a medical student or doctor on the team has checked the facts and the differential table. Only reviewed cases are shown to students.
+The format lives in `src/lib/case.ts`.
 
-Fields already in use (see `src/lib/case.ts`):
+- **Every fact has an ID** (readable names such as `pc-onset`, `sh-smoking`) and a plain text. Scoring refers to facts only by ID.
+- **Pertinent negatives are facts too**: things the patient does *not* have that matter for the diagnosis, e.g. `neg-fever: "No fever, chills or night sweats."`. They let the student rule out wrong diagnoses, and the patient never has to invent an answer. Added negatives use the prefix `neg-` and cover **one question each**.
+- **Differential table** (`differentials`): the true diagnosis plus **9 plausible wrong ones** (10 answer options). These are also the answer options shown to the student. Each entry is `{ "diagnosis", "correct"?, "supports": [fact IDs], "rulesOut": [fact IDs] }`.
+  - `supports`: facts that point towards the diagnosis.
+  - `rulesOut`: facts that make it unlikely enough that an examiner would expect the student to drop it. Only findings the student can ask about, never a fact that just names a known diagnosis.
+  - Wrong diagnoses are clearly distinct from the true one: not a subtype, complication or synonym, and not something the patient already has.
+- **The loader checks every table** (`differentialProblems()` in `case.ts`): exactly one entry has `"correct": true`, its name equals `diagnosis.name` and nothing rules it out; every wrong diagnosis has at least one `rulesOut` fact (otherwise the path can't reach its end); all IDs exist; no fact both supports and rules out the same diagnosis. A case that fails is left off the start page and the error is logged.
+- **Adding a case:** write the facts, then generate the differential table with an AI assistant following the rules above. Where no existing fact rules a wrong diagnosis out, add a pertinent negative to `facts`.
+
+Other fields:
 - **Case `id`** is a positive integer (`1`, `2`, …) and the file is `data/cases/<id>.json`. URLs use it (`/interview?case=3`), so they never reveal the diagnosis. For a new case, take the next free number and keep the `id` inside the file equal to the file name; the loader checks this.
 - **`important: true`** on a fact marks the key facts scored in the history checklist (7–8 per case). If a case has none, all its facts are scored.
 - **`rubric`** (optional): which file in `data/rubrics/` scores this case's communication. Defaults to `default`.
 - **`badNews`** (optional): `true` for bad-news cases, so the scorer weighs SPIKES & NURSE more.
-- Fact IDs are currently readable names (`pc-onset`, `sh-smoking`), not `f1`, `f2`.
-- `differentials` is currently a plain list of 6 wrong diagnoses (the answer options), without support / rule-out fact IDs. `reviewed` doesn't exist yet.
 
 ## Patient behaviour rules
 
@@ -71,36 +75,30 @@ When the student submits a diagnosis, the browser sends the transcript to the se
 
 The **overall score** is the average of the three percentages (of two, if a case has no facts).
 
-Parts 2 and 3 come from **one Gemini call after the conversation** (`gemini().models.generateContent` with `scoringConfig()` from `llm.ts`), so they don't affect chat latency. The prompt is `data/prompts/history-scoring.txt`. JSON response mode (`responseMimeType: "application/json"`) makes the model answer in JSON. The code ignores unknown IDs and clamps scores to each criterion's maximum. A fallback runs without AI when the call fails, the JSON is invalid, there is no API key, or `MOCK_AI=true` is set: keyword matching for facts and simple phrase checks for communication. Fallback results are much rougher and say so in the summary.
+Parts 2 and 3, and the fact detection for the diagnostic path, come from **one Gemini call after the conversation** (`gemini().models.generateContent` with `scoringConfig()` from `llm.ts`), so they don't affect chat latency. The prompt is `data/prompts/history-scoring.txt`. The model checks **every** fact of the case and returns, for each fact found, the student turn in which it first came up (student messages are numbered in the transcript). JSON response mode with a schema (`responseMimeType: "application/json"` + `responseJsonSchema`, defined in `scoring.ts`) guarantees valid JSON in the expected shape; facts that didn't come up get `turn: 0`. The code ignores unknown IDs and clamps scores to each criterion's maximum. A fallback runs without AI when the call fails, the answer can't be used, or there is no API key: keyword matching for facts (turn by turn) and simple phrase checks for communication. Fallback results are much rougher and say so in the summary. The server logs why the fallback ran (finish reason and token counts).
 
-### Diagnostic path feedback (Sprint 2, next)
+### Diagnostic path (implemented)
 
-When the student picks a diagnosis, show not just right or wrong, but **where their reasoning went off track**:
+After the diagnosis, the panel shows **where the student's reasoning went off track**. `src/lib/automaton.ts` computes it with plain, deterministic code (no AI); `src/components/DiagnosticPathView.tsx` draws it.
 
-1. **Fact detection (done, part of the scoring call above):** the AI returns `found: true/false` per fact ID. It currently checks only `important` facts; the comparison needs every fact listed in the differential table.
-2. **Comparison (plain code, no AI):** `scoring.ts` compares the chosen diagnosis with the true one using the differential table:
-   - **Discriminating facts** are the facts that support the true diagnosis or rule out the chosen one.
-   - Each discriminating fact is classified as:
-     - **Never asked**: it didn't come up. This is an information-gathering mistake.
-     - **Asked, but overlooked**: it came up, but the student still chose wrong. This is a reasoning mistake.
-   - The comparison is deterministic: the same input always gives the same result, and it is covered by unit tests.
-3. **Feedback text:** short, specific sentences built from the comparison, e.g. *"You chose pneumonia. You never asked about weight loss, and the patient would have told you they lost 6 kg without trying, which points to lung cancer."* For a correct diagnosis, mention any discriminating facts the student didn't ask about ("right, but you could have been more sure by asking about…").
+**The automaton:**
+- **State:** the set of facts the student has learned. Order doesn't matter for the state, so students can ask in any order.
+- **Candidates:** the diagnoses from the differential table that no known fact rules out.
+- **Goal (the leaf):** only the true diagnosis is left.
 
-The same fact detection already powers the **history checklist** and will power the **disclosure evals**: it's built once and used three times.
+**The path:** the student's facts in the order they came up, keeping only those that ruled something out (solid). Then the questions the student never asked, each time taking the fact that rules out the most remaining diagnoses (dashed), until only the true diagnosis is left.
 
-This is an order-independent "automaton": students can ask in any order, and only the set of facts gathered matters. Showing the path as a tree on the feedback screen can come later.
+**Classification:**
+- `none`: right answer, every other diagnosis ruled out.
+- `lucky-guess`: right answer, but other diagnoses were still possible.
+- `overlooked-fact`: wrong answer that a fact the student already had rules out (a reasoning mistake).
+- `missed-questions`: wrong answer the student couldn't exclude, because they didn't ask (an information-gathering mistake). The path names the question that would have ruled it out.
 
-### Order of implementation (keep it small)
+The feedback also lists the facts the student had that support their wrong answer ("why it looked plausible"). All texts are templates in `data/ui/en.json` (`path`).
 
-1. ~~Diagnosis right or wrong~~ (done in Sprint 1).
-2. **Sprint 2:**
-   - ~~History checklist, communication feedback based on the rubric, overall score~~ (done).
-   - Diagnostic path feedback for **one hand-written case**: pertinent negatives, a hand-written and reviewed differential table, comparison and feedback text.
-3. **Later:**
-   - Generate case cards from Synthea. Synthea gives symptoms, history and risk factors, but **no differentials**. After a Synthea case is added, the team writes its differential table by hand, followed by a medical review. There is no generation script for this.
-4. **Bad-news cases:** one case with a serious diagnosis. After the conversation, an AI reviews the transcript and gives a few sentences of feedback per SPIKES step, including how well the student responded to emotions (NURSE): what went well and what to try next time.
+**The drawing:** a vertical tree. The trunk is the sequence of questions, each branch the diagnoses that question rules out (struck through; the student's own answer in red), the leaf the true diagnosis. A note marks where the interview ended and lists what was still possible.
 
-**Out of scope for now:** letter grades, a tree visualisation of the path, clinical decision rules (e.g. HEART score), follow-up visits, family members in the conversation.
+The same fact detection also powers the history checklist and will power the **disclosure evals**.
 
 ## Tech stack
 
@@ -118,7 +116,6 @@ This is an order-independent "automaton": students can ask in any order, and onl
 pnpm install      # install dependencies
 pnpm dev          # run locally at http://localhost:3000
 pnpm lint         # lint
-pnpm test         # unit tests (scoring logic, from Sprint 2)
 pnpm build        # production build (must pass before merging)
 pnpm eval         # run patient behaviour evals (from Sprint 3)
 ```
@@ -131,20 +128,18 @@ src/
     page.tsx              # case selection / start screen
     interview/page.tsx    # chat interface + "I know the diagnosis" button
     interview/actions.ts  # server action: scores the interview when a diagnosis is submitted
-    feedback/page.tsx     # diagnostic path feedback (Sprint 2, planned)
     api/chat/route.ts     # server: builds prompt, streams patient reply (Gemini)
-    api/feedback/route.ts # server: comparison + feedback text (Sprint 2, planned)
-  components/             # chat UI components (Interview, ChatMessages, ChatInput, DiagnosisPanel incl. score display)
+  components/             # chat UI (Interview, ChatMessages, ChatInput, DiagnosisPanel with scores, DiagnosticPathView = the path drawing)
   lib/
     case.ts               # case card type (the contract), loader
     prompt.ts             # builds system prompt from case + personality + rules
     llm.ts                # model choice (patient + scoring), token limits, Gemini client, chat and scoring configs, message conversion
     ui-stream.ts          # turns Gemini's text chunks into the stream format useChat reads
     i18n.ts               # loads the user-facing text from data/ui/
-    scoring.ts            # diagnosis check, history checklist, communication scoring, overall score (AI call + fallback); discriminating facts next
-    scoring.test.ts       # unit tests for scoring (Sprint 2, planned)
+    scoring.ts            # diagnosis check, fact detection, history checklist, communication scoring, overall score (AI call + fallback)
+    automaton.ts          # diagnostic path: candidates, path, classification (plain code)
 data/
-  cases/                  # case cards <id>.json (1.json, 2.json, …), incl. facts and differential table
+  cases/                  # case cards <id>.json (1.json, 2.json, …), incl. facts and differential table (9 wrong diagnoses)
   personalities/          # personality descriptions (*.txt)
   prompts/                # patient behaviour rules (patient-rules.txt), scoring prompt (history-scoring.txt)
   ui/                     # all user-facing text (en.json)
@@ -166,7 +161,7 @@ API keys have a spending cap, so test cheaply and cache what you can:
 - Keep the static part of the prompt (rules, case card, personality) identical across turns, so Gemini's implicit caching can reuse it.
 - Use a small, cheap model for development and testing. Switch models through one setting in `src/lib/llm.ts`, never hard-coded in several places.
 - Limit the length of the patient's replies (max output tokens). Real patients answer briefly anyway.
-- Scoring costs one extra AI call per conversation (history checklist + communication in one call). The differential comparison will be plain code and free.
+- Scoring costs one extra AI call per conversation (fact detection + communication in one call). The diagnostic path is plain code and free.
 - Run evals on purpose, not on every save, and start with a small set of test conversations.
 
 ## Turn-taking
@@ -176,16 +171,25 @@ API keys have a spending cap, so test cheaply and cache what you can:
 
 ## Sprint plan (parallel tracks)
 
-Each track only depends on the case card format, so work in one track doesn't block another. For Sprint 2, **agree on the new case card fields first** (fact IDs, negatives, `differentials`, `reviewed`), then the tracks can work in parallel.
+Each track only depends on the case card format, so work in one track doesn't block another. Changes to the case card fields (facts, negatives, `differentials`) are agreed first, then the tracks can work in parallel.
 
-| Track | Sprint 1 (done) | Sprint 2 (now) | Later |
+| Track | Sprint 1 (done) | Sprint 2 (done) | Later |
 |---|---|---|---|
-| **Chat UI** | Chat window, streaming, stop button, nice design | Done: score panel (overall, history, communication criteria). Next: missed / overlooked facts | path as a tree |
-| **Patient & prompt** | 7 hand-written case cards + 4 personalities + the rules | Add fact IDs + pertinent negatives to the case card | More personalities; research how real patients behave |
-| **Diagnosis & feedback** | Pick from a list → right/wrong | Done: fact detection (history checklist), communication rubric scoring, overall score. Next: differential table (AI generated from the cases generated by Synthea), comparison in `scoring.ts` + tests, feedback text | |
+| **Chat UI** | Chat window, streaming, stop button, nice design | Score panel (overall, history, communication criteria), diagnostic path drawn as a tree | |
+| **Patient & prompt** | 7 hand-written case cards + 4 personalities + the rules | Pertinent negatives added to every case (`neg-` facts) | More personalities; research how real patients behave |
+| **Diagnosis & feedback** | Pick from a list → right/wrong | Fact detection with turns, communication rubric scoring, overall score, differential tables (9 wrong diagnoses, AI-generated), automaton + feedback text | |
 | **Breaking bad news** | — | — | 1 case with a serious diagnosis + SPIKES/NURSE feedback |
 | **Data** | — | — | — |
 | **Evals** | — | — | Scripted test conversations + automatic checks (reuse fact detection) |
+
+| Track | Sprint 1 (prototype) | Next |
+|---|---|---|
+| **Chat UI** | Chat window, streaming, stop button, Nicer design | — |
+| **Patient & prompt** | cases generated by Synthea and adapted to this website | More personalities and cases |
+| **Diagnosis & feedback** | Pick from a list → right/wrong, History checklist, then AI communication feedback | — |
+| **Breaking bad news** | — | — |
+| **Data** | — | — |
+| **Evals** | — | — |
 
 ## Evaluation (showing that the patient behaves correctly)
 
@@ -208,12 +212,11 @@ Fine-tuning (prompting first, and only consider fine-tuning with real eval data)
 - Choose the simplest solution that works. Ask before adding a dependency.
 - Small components and functions with clear names. Comments explain *why*.
 - Prompt text lives in files (`data/`, `src/lib/prompt.ts`), not scattered through components.
-- Scoring logic is plain, tested code. AI is only used where language understanding is needed (fact detection, communication scoring, phrasing feedback).
-- Medical content (facts, differentials) is never shown to students without `reviewed: true`.
+- Scoring logic is plain code, checked by running it by hand (no unit tests). AI is only used where language understanding is needed (fact detection, communication scoring).
 
 ## Environment & secrets
 
-- `.env.local` contains `GEMINI_API_KEY=...`. Optional: `GEMINI_MODEL=...` (patient model, default `gemini-3.5-flash-lite`), `SCORING_MODEL=...` (scoring model, defaults to the patient model), `MOCK_AI=true` (scoring uses the offline fallback instead of an AI call; the chat still calls Gemini). Never commit it. It must be in `.gitignore`.
+- `.env.local` contains `GEMINI_API_KEY=...`. Optional: `GEMINI_MODEL=...` (patient model, default `gemini-3.5-flash-lite`), `SCORING_MODEL=...` (scoring model, defaults to the patient model). Never commit it. It must be in `.gitignore`.
 - On Vercel, set the key in the project's environment variables.
 - **Synthetic data only.** Never use real patient data.
 
@@ -221,7 +224,7 @@ Fine-tuning (prompting first, and only consider fine-tuning with real eval data)
 
 - One milestone per sprint. Tasks are issues on the board (To Do / Doing / Done), labelled by track.
 - Short branches (`feature/chat-stream`) are merged into `main` via merge request.
-- Before merging, `pnpm build` and `pnpm test` pass and you can hold a conversation with the patient.
+- Before merging, `pnpm build` passes and you can hold a conversation with the patient and get feedback.
 
 ## References
 

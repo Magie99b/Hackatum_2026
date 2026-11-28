@@ -33,17 +33,27 @@
     { "id": "allergy-drug", "category": "allergies", "text": "Lisinopril intolerance is on her record (high potassium and a cough). Amoxicillin was given twice without any recorded problem." },
     { "id": "fh", "category": "family_history", "text": "Her mother cannot think of any serious lung or heart disease in the family." },
     { "id": "sh-home", "category": "social_history", "text": "Lives in Honolulu with her family. Goes to school in sixth grade." },
-    { "id": "sh-habits", "category": "social_history", "text": "Has never smoked." }
+    { "id": "sh-habits", "category": "social_history", "text": "Has never smoked." },
+    { "id": "neg-throat", "category": "presenting_complaint", "text": "The whistling is in her chest when she breathes out. Her throat doesn't feel tight and there is no noise when she breathes in." },
+    { "id": "neg-reflux", "category": "systems_review", "text": "No heartburn, no sour taste in her mouth and no vomiting." },
+    { "id": "neg-growth", "category": "past_medical_history", "text": "She has always grown normally and her stools are normal, not greasy or smelly." },
+    { "id": "neg-choking", "category": "past_medical_history", "text": "She never had a choking episode before the breathing problems started." },
+    { "id": "neg-whoop", "category": "presenting_complaint", "text": "No coughing fits that end in a whoop or make her vomit." },
+    { "id": "neg-sinus", "category": "systems_review", "text": "No pain or pressure in her face, and the mucus is clear, not yellow or green." }
   ],
   "diagnosis": {
     "name": "Childhood asthma"
   },
   "differentials": [
-    "Allergic rhinitis without asthma",
-    "Viral upper respiratory tract infection",
-    "Exercise-induced bronchoconstriction",
-    "Vocal cord dysfunction",
-    "Gastro-oesophageal reflux disease",
-    "Cystic fibrosis"
+    { "diagnosis": "Childhood asthma", "correct": true, "supports": [ "pc-breathing", "pc-triggers", "pc-reliever", "pmh-asthma", "med-inhalers", "allergy-airborne", "pc-nose" ], "rulesOut": [] },
+    { "diagnosis": "Allergic rhinitis without asthma", "supports": [ "pc-nose", "sr-eyes", "allergy-airborne" ], "rulesOut": [ "pc-breathing", "pc-reliever" ] },
+    { "diagnosis": "Viral upper respiratory tract infection", "supports": [ "pc-nose", "pc-mucus" ], "rulesOut": [ "pc-breathing", "sr-negatives" ] },
+    { "diagnosis": "Chronic sinusitis", "supports": [ "pc-mucus", "pc-nose" ], "rulesOut": [ "neg-sinus" ] },
+    { "diagnosis": "Vocal cord dysfunction", "supports": [ "pc-breathing" ], "rulesOut": [ "neg-throat", "pc-reliever" ] },
+    { "diagnosis": "Gastro-oesophageal reflux disease", "supports": [ "pc-mucus" ], "rulesOut": [ "neg-reflux" ] },
+    { "diagnosis": "Cystic fibrosis", "supports": [ "pc-mucus", "pmh-infections" ], "rulesOut": [ "neg-growth", "fh" ] },
+    { "diagnosis": "Inhaled foreign body", "supports": [ "pc-breathing" ], "rulesOut": [ "neg-choking" ] },
+    { "diagnosis": "Whooping cough (pertussis)", "supports": [], "rulesOut": [ "neg-whoop", "pmh-vaccines" ] },
+    { "diagnosis": "Anxiety with hyperventilation", "supports": [ "pc-breathing" ], "rulesOut": [ "pc-reliever", "pc-triggers" ] }
   ]
 }

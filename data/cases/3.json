@@ -34,17 +34,28 @@
     { "id": "sh-habits", "category": "social_history", "text": "Has never smoked. Drinks little alcohol (2 points out of 12 on the alcohol questionnaire)." },
     { "id": "sh-living", "category": "social_history", "text": "Married, living in Boston in a household of six, with Medicare. Stopped work in January 2026. She feels 'quite a bit' of stress, but sees people she is close to five or more times a week." },
     { "id": "sh-transport", "category": "social_history", "text": "Having no reliable transport has kept her from medical appointments and from collecting her medication. It has been a problem for decades.", "hidden": true, "important": true },
-    { "id": "sh-abuse", "category": "social_history", "text": "In 2021 she was a victim of intimate partner abuse. That ended by December 2021 and she feels safe at home now.", "hidden": true }
+    { "id": "sh-abuse", "category": "social_history", "text": "In 2021 she was a victim of intimate partner abuse. That ended by December 2021 and she feels safe at home now.", "hidden": true },
+    { "id": "neg-claudication", "category": "systems_review", "text": "No cramping pain in her calves when walking, and her feet are warm with normal colour." },
+    { "id": "neg-b12", "category": "past_medical_history", "text": "Her vitamin B12 level was checked last year and was normal." },
+    { "id": "neg-legs", "category": "systems_review", "text": "No swollen legs, no varicose veins and no brownish skin around the ankles." },
+    { "id": "neg-back", "category": "systems_review", "text": "No back pain. The numbness is the same in both feet and doesn't shoot down one leg." },
+    { "id": "neg-thyroid", "category": "systems_review", "text": "She doesn't feel cold all the time, has no constipation and has not gained weight recently." },
+    { "id": "neg-heel", "category": "systems_review", "text": "No heel pain when she takes her first steps in the morning." },
+    { "id": "neg-rls", "category": "systems_review", "text": "She has no urge to move her legs at night, and moving them doesn't change the tingling." }
   ],
   "diagnosis": {
     "name": "Type 2 diabetes mellitus with peripheral neuropathy"
   },
   "differentials": [
-    "Peripheral arterial disease",
-    "Vitamin B12 deficiency neuropathy (metformin-related)",
-    "Diabetic foot infection (cellulitis)",
-    "Chronic venous insufficiency",
-    "Lumbar radiculopathy",
-    "Hypothyroidism"
+    { "diagnosis": "Type 2 diabetes mellitus with peripheral neuropathy", "correct": true, "supports": [ "pc-numb", "pc-injury", "pmh-diabetes", "med-diabetes", "pmh-metabolic" ], "rulesOut": [] },
+    { "diagnosis": "Peripheral arterial disease", "supports": [ "pc-injury", "pmh-heart", "pmh-metabolic" ], "rulesOut": [ "neg-claudication" ] },
+    { "diagnosis": "Vitamin B12 deficiency neuropathy", "supports": [ "pc-numb", "med-diabetes" ], "rulesOut": [ "neg-b12" ] },
+    { "diagnosis": "Diabetic foot infection (cellulitis)", "supports": [ "pc-injury" ], "rulesOut": [ "pc-wound-neg" ] },
+    { "diagnosis": "Chronic venous insufficiency", "supports": [], "rulesOut": [ "neg-legs" ] },
+    { "diagnosis": "Lumbar radiculopathy", "supports": [ "pc-numb" ], "rulesOut": [ "neg-back" ] },
+    { "diagnosis": "Hypothyroidism", "supports": [ "pc-numb" ], "rulesOut": [ "neg-thyroid" ] },
+    { "diagnosis": "Alcohol-related neuropathy", "supports": [ "pc-numb" ], "rulesOut": [ "sh-habits" ] },
+    { "diagnosis": "Plantar fasciitis", "supports": [], "rulesOut": [ "neg-heel", "pc-numb" ] },
+    { "diagnosis": "Restless legs syndrome", "supports": [ "pc-numb" ], "rulesOut": [ "neg-rls" ] }
   ]
 }

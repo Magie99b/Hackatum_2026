@@ -6,6 +6,7 @@ import {
   type CaseFact,
   type Rubric,
 } from "./case";
+import { analysePath, type DiagnosticPath, type KnownFacts } from "./automaton";
 import {
   SCORING_MODEL_ID,
   gemini,
@@ -14,6 +15,44 @@ import {
 } from "./llm";
 
 const SCORING_PROMPT_PATH = path.join(process.cwd(), "data", "prompts", "history-scoring.txt");
+
+/** The exact JSON shape the scoring call must return (enforced by Gemini). */
+const SCORING_SCHEMA = {
+  type: "object",
+  properties: {
+    results: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          found: { type: "boolean" },
+          /** Student turn in which the fact first came up; 0 when it didn't come up. */
+          turn: { type: "integer" },
+        },
+        required: ["id", "found", "turn"],
+      },
+    },
+    communication: {
+      type: "object",
+      properties: {
+        criteria: {
+          type: "array",
+          items: {
+            type: "object",
+            properties: { id: { type: "string" }, score: { type: "integer" }, comment: { type: "string" } },
+            required: ["id", "score", "comment"],
+          },
+        },
+        summary: { type: "string" },
+        strengths: { type: "array", items: { type: "string" } },
+        improvements: { type: "array", items: { type: "string" } },
+      },
+      required: ["criteria", "summary", "strengths", "improvements"],
+    },
+  },
+  required: ["results", "communication"],
+};
 
 export interface DiagnosisResult {
   correct: boolean;
@@ -54,6 +93,8 @@ export interface SubmissionResult extends DiagnosisResult {
   overallPercentage: number;
   facts: FactsScore;
   communication: CommunicationFeedback;
+  /** Where the student's reasoning went off track (src/lib/automaton.ts). */
+  path: DiagnosticPath;
 }
 
 /** Exact match against the case card diagnosis. */
@@ -64,9 +105,9 @@ export function checkDiagnosis(c: CaseCard, choice: string): DiagnosisResult {
   };
 }
 
-/** The options the student picks from: true diagnosis + differentials, shuffled. */
+/** The options the student picks from: every diagnosis in the differential table, shuffled. */
 export function diagnosisOptions(c: CaseCard): string[] {
-  const options = [c.diagnosis.name, ...c.differentials];
+  const options = c.differentials.map((d) => d.diagnosis);
   for (let i = options.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [options[i], options[j]] = [options[j], options[i]];
@@ -86,7 +127,7 @@ export async function scoreInterview(
   transcript: TranscriptMessage[],
 ): Promise<SubmissionResult> {
   const diagnosis = checkDiagnosis(c, choice);
-  const { facts, communication } = await evaluateTranscript(c, transcript);
+  const { facts, communication, known } = await evaluateTranscript(c, transcript);
   const overallPercentage = computeOverallPercentage(diagnosis, facts, communication);
 
   return {
@@ -94,6 +135,7 @@ export async function scoreInterview(
     overallPercentage,
     facts,
     communication,
+    path: analysePath(c, known, choice),
   };
 }
 
@@ -112,7 +154,8 @@ function computeOverallPercentage(
 async function evaluateTranscript(
   c: CaseCard,
   transcript: TranscriptMessage[],
-): Promise<{ facts: FactsScore; communication: CommunicationFeedback }> {
+): Promise<{ facts: FactsScore; communication: CommunicationFeedback; known: KnownFacts }> {
+  // The checklist scores the important facts; the diagnostic path needs all of them.
   const targetFacts = selectTargetFacts(c);
   const rubric = await loadRubric(c.rubric ?? "default");
   const formattedTranscript = formatTranscript(transcript);
@@ -121,13 +164,16 @@ async function evaluateTranscript(
     return {
       facts: buildFactsScore(targetFacts, new Map()),
       communication: buildEmptyCommunication(rubric),
+      known: new Map(),
     };
   }
 
-  if (!hasApiKey() || process.env.MOCK_AI === "true") {
+  if (!hasApiKey()) {
+    const known = detectFactsByKeywords(c.facts, transcript);
     return {
-      facts: buildFactsScore(targetFacts, matchFactsByKeywords(targetFacts, formattedTranscript)),
+      facts: buildFactsScore(targetFacts, known),
       communication: fallbackCommunicationFeedback(rubric, transcript),
+      known,
     };
   }
 
@@ -141,8 +187,8 @@ async function evaluateTranscript(
       "## Conversation transcript",
       formattedTranscript,
       "",
-      "## Important facts to check",
-      JSON.stringify(targetFacts.map((f) => ({ id: f.id, text: f.text }))),
+      "## Facts to check",
+      JSON.stringify(c.facts.map((f) => ({ id: f.id, text: f.text }))),
       "",
       "## Communication rubric criteria",
       JSON.stringify(rubric.criteria),
@@ -151,27 +197,32 @@ async function evaluateTranscript(
     const response = await gemini().models.generateContent({
       model: SCORING_MODEL_ID,
       contents: prompt,
-      config: scoringConfig(scoringPrompt.trim()),
+      config: scoringConfig(scoringPrompt.trim(), SCORING_SCHEMA),
     });
 
     const parsed = response.text ? parseScoringResponse(response.text, rubric) : null;
     if (parsed) {
+      const known = parsed.known ?? detectFactsByKeywords(c.facts, transcript);
       return {
-        facts: buildFactsScore(
-          targetFacts,
-          parsed.foundById ?? matchFactsByKeywords(targetFacts, formattedTranscript),
-        ),
+        facts: buildFactsScore(targetFacts, known),
         communication: parsed.communication ?? fallbackCommunicationFeedback(rubric, transcript),
+        known,
       };
     }
-    console.warn("History scoring returned unexpected output, falling back to heuristic scoring.");
+    console.warn(
+      "History scoring returned unexpected output, falling back to heuristic scoring.",
+      `finishReason=${response.candidates?.[0]?.finishReason}, ${response.text?.length ?? 0} chars, ` +
+        `${response.usageMetadata?.thoughtsTokenCount ?? 0} thinking tokens, ${response.usageMetadata?.candidatesTokenCount ?? 0} output tokens`,
+    );
   } catch (err) {
     console.warn("History scoring AI call failed, falling back to heuristic scoring.", err);
   }
 
+  const known = detectFactsByKeywords(c.facts, transcript);
   return {
-    facts: buildFactsScore(targetFacts, matchFactsByKeywords(targetFacts, formattedTranscript)),
+    facts: buildFactsScore(targetFacts, known),
     communication: fallbackCommunicationFeedback(rubric, transcript),
+    known,
   };
 }
 
@@ -180,16 +231,27 @@ function selectTargetFacts(c: CaseCard): CaseFact[] {
   return important.length > 0 ? important : c.facts;
 }
 
+/** Student messages are numbered ("Student [turn 3]"), so the scorer can say when each fact came up. */
 function formatTranscript(transcript: TranscriptMessage[]): string {
-  return transcript
-    .filter((m) => typeof m.text === "string" && m.text.trim().length > 0)
-    .map((m) => `${m.role === "user" ? "Student" : "Patient"}: ${m.text.trim()}`)
+  return toTurns(transcript)
+    .map(({ turn, role, text }) => (role === "user" ? `Student [turn ${turn}]: ${text}` : `Patient: ${text}`))
     .join("\n");
 }
 
-function buildFactsScore(targetFacts: CaseFact[], foundById: Map<string, boolean>): FactsScore {
+/** Each student message starts a new turn; the patient's reply belongs to it. */
+function toTurns(transcript: TranscriptMessage[]): { turn: number; role: TranscriptMessage["role"]; text: string }[] {
+  let turn = 0;
+  return transcript
+    .filter((m) => typeof m.text === "string" && m.text.trim().length > 0)
+    .map((m) => {
+      if (m.role === "user") turn++;
+      return { turn: Math.max(turn, 1), role: m.role, text: m.text.trim() };
+    });
+}
+
+function buildFactsScore(targetFacts: CaseFact[], known: KnownFacts): FactsScore {
   const total = targetFacts.length;
-  const covered = targetFacts.filter((fact) => Boolean(foundById.get(fact.id))).length;
+  const covered = targetFacts.filter((fact) => known.has(fact.id)).length;
   const percentage = total > 0 ? Math.round((covered / total) * 100) : 0;
   return { covered, total, percentage };
 }
@@ -216,7 +278,7 @@ function buildEmptyCommunication(rubric: Rubric): CommunicationFeedback {
 }
 
 interface ParsedScoringPayload {
-  results?: Array<{ id?: unknown; found?: unknown }>;
+  results?: Array<{ id?: unknown; found?: unknown; turn?: unknown }>;
   communication?: {
     criteria?: Array<{ id?: unknown; score?: unknown; comment?: unknown }>;
     summary?: unknown;
@@ -228,7 +290,7 @@ interface ParsedScoringPayload {
 function parseScoringResponse(
   raw: string,
   rubric: Rubric,
-): { foundById: Map<string, boolean> | null; communication: CommunicationFeedback | null } | null {
+): { known: KnownFacts | null; communication: CommunicationFeedback | null } | null {
   const cleaned = raw
     .trim()
     .replace(/^```(?:json)?\s*/i, "")
@@ -241,12 +303,13 @@ function parseScoringResponse(
     return null;
   }
 
-  let foundById: Map<string, boolean> | null = null;
+  let known: KnownFacts | null = null;
   if (Array.isArray(data.results)) {
-    foundById = new Map<string, boolean>();
+    known = new Map();
     for (const entry of data.results) {
-      if (typeof entry.id === "string" && typeof entry.found === "boolean") {
-        foundById.set(entry.id, entry.found);
+      if (typeof entry.id === "string" && entry.found === true) {
+        const turn = typeof entry.turn === "number" && Number.isInteger(entry.turn) && entry.turn > 0 ? entry.turn : null;
+        known.set(entry.id, turn);
       }
     }
   }
@@ -295,8 +358,8 @@ function parseScoringResponse(
     };
   }
 
-  if (!foundById && !communication) return null;
-  return { foundById, communication };
+  if (!known && !communication) return null;
+  return { known, communication };
 }
 
 function toStringArray(value: unknown): string[] {
@@ -386,7 +449,7 @@ function fallbackCommunicationFeedback(
     score,
     maxScore,
     percentage,
-    summary: `Offline heuristic communication evaluation (${studentTurns.length} student turn${studentTurns.length === 1 ? "" : "s"}). Run without MOCK_AI=true for full AI feedback across Calgary-Cambridge, exam rating scales, and SPIKES/NURSE.`,
+    summary: `The AI feedback was not available this time, so this is a rough estimate based on keywords in your ${studentTurns.length} question${studentTurns.length === 1 ? "" : "s"}. Try again for detailed feedback.`,
     strengths,
     improvements,
     criteria,
@@ -408,6 +471,23 @@ const STOPWORDS = new Set([
   "were", "what", "when", "where", "which", "while", "with", "without", "would", "years",
   "yesterday",
 ]);
+
+/**
+ * Keyword fallback with turn numbers: a fact counts from the first turn after
+ * which the conversation so far matches it.
+ */
+function detectFactsByKeywords(facts: CaseFact[], transcript: TranscriptMessage[]): KnownFacts {
+  const turns = toTurns(transcript);
+  const known: KnownFacts = new Map();
+  const lastTurn = turns.at(-1)?.turn ?? 0;
+  for (let t = 1; t <= lastTurn; t++) {
+    const soFar = turns.filter((m) => m.turn <= t).map((m) => m.text).join("\n");
+    for (const [id, found] of matchFactsByKeywords(facts.filter((f) => !known.has(f.id)), soFar)) {
+      if (found) known.set(id, t);
+    }
+  }
+  return known;
+}
 
 /** Deterministic fallback for mock mode or when the LLM scorer is unavailable. */
 export function matchFactsByKeywords(

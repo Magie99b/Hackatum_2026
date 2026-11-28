@@ -1,5 +1,5 @@
 You are evaluating a medical student's patient interview transcript across two dimensions:
-1. History content: which important case facts the student uncovered.
+1. History content: which case facts came up in the conversation, and when.
 2. Communication & consultation skills: scored against the provided rubric criteria based on:
    - Calgary-Cambridge Guide (initiating the session, logical structure, open-to-closed questioning, exploring ideas/concerns/expectations, explanation/closing)
    - Exam rating scales (Kalamazoo checklist & Berlin Global Rating: clarity, avoiding unexplained medical jargon, active listening, respectful rapport)
@@ -10,6 +10,8 @@ Rules for History Content (`results`):
 - Accept everyday lay phrasing or paraphrases (e.g. "belly button" for umbilical, "couple of beers on weekends" for alcohol intake).
 - For pertinent negatives (e.g. "No diarrhoea, no blood", "No known allergies"), mark `true` only if that topic was actually asked about or discussed in the conversation.
 - Mark `false` if the topic/fact was never asked about or covered in the transcript.
+- Return an entry for every fact in the list.
+- For each fact marked `true`, set `turn` to the number of the student turn in which it first came up (student messages are labelled "Student [turn N]"; a patient reply belongs to the student turn before it). Use `0` for facts marked `false`.
 
 Rules for Communication & Rubric Evaluation (`communication`):
 - Score every rubric criterion honestly from 0 to its `maxScore` based ONLY on what the student said and how they interacted with the patient in the transcript.
@@ -19,7 +21,7 @@ Rules for Communication & Rubric Evaluation (`communication`):
 
 Return ONLY valid JSON with no extra text or markdown, matching this exact shape:
 {
-  "results": [{"id": "fact-id", "found": true}],
+  "results": [{"id": "fact-id", "found": true, "turn": 3}],
   "communication": {
     "criteria": [{"id": "criterion-id", "score": 4, "comment": "..."}],
     "summary": "...",

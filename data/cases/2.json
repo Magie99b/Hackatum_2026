@@ -35,17 +35,30 @@
     { "id": "sh-alcohol", "category": "social_history", "text": "Drinks little (2 points out of 12 on the alcohol questionnaire). No drug problems." },
     { "id": "sh-living", "category": "social_history", "text": "Married, three people at his address, on Medicare. His income is around 9,000 dollars a year and the household has been unable to get child care when needed.", "hidden": true },
     { "id": "sh-mobility", "category": "social_history", "text": "Uses a walker, which he has had since 2002 for his knee. He was assessed for fall risk (Morse scale) on 17 March." },
-    { "id": "sh-violence", "category": "social_history", "text": "He reported violence in his surroundings on 17 March and feels stressed. In 2019 he was a victim of intimate partner abuse, which had ended by October that year.", "hidden": true }
+    { "id": "sh-violence", "category": "social_history", "text": "He reported violence in his surroundings on 17 March and feels stressed. In 2019 he was a victim of intimate partner abuse, which had ended by October that year.", "hidden": true },
+    { "id": "neg-slow-onset", "category": "presenting_complaint", "text": "The cough has built up slowly over months. It did not start with a cold or flu, and nothing came on suddenly." },
+    { "id": "neg-fever", "category": "systems_review", "text": "No fever, chills or night sweats." },
+    { "id": "neg-legs", "category": "systems_review", "text": "No swollen or painful calf and no sudden sharp chest pain." },
+    { "id": "neg-orthopnoea", "category": "systems_review", "text": "No swollen ankles, and he can lie flat at night without getting more breathless." },
+    { "id": "neg-tb-contact", "category": "social_history", "text": "No contact with anyone who had tuberculosis, and no travel abroad in recent years." },
+    { "id": "neg-spirometry", "category": "past_medical_history", "text": "He was told his breathing tests showed no COPD. The nebuliser was given for his breathlessness from the cancer." },
+    { "id": "neg-childhood-wheeze", "category": "past_medical_history", "text": "He never had asthma or wheezing as a child or young adult. His breathing problems only began in 2019." },
+    { "id": "neg-sputum", "category": "presenting_complaint", "text": "He coughs up only a little clear phlegm, never large amounts every day." },
+    { "id": "neg-reflux", "category": "systems_review", "text": "No heartburn or sour taste, and the cough is no worse after meals or when lying down." }
   ],
   "diagnosis": {
     "name": "Non-small cell lung cancer"
   },
   "differentials": [
-    "Chronic obstructive pulmonary disease",
-    "Community-acquired pneumonia",
-    "Radiation or chemotherapy-induced pneumonitis",
-    "Pulmonary embolism",
-    "Heart failure",
-    "Pulmonary tuberculosis"
+    { "diagnosis": "Non-small cell lung cancer", "correct": true, "supports": [ "pc-cough", "pc-breath", "pc-fatigue", "sh-smoking", "pmh-lung", "pmh-treatment", "pc-admission" ], "rulesOut": [] },
+    { "diagnosis": "Chronic obstructive pulmonary disease", "supports": [ "pc-cough", "pc-breath", "sh-smoking" ], "rulesOut": [ "neg-spirometry" ] },
+    { "diagnosis": "Community-acquired pneumonia", "supports": [ "pc-cough", "pc-fatigue" ], "rulesOut": [ "neg-fever", "neg-slow-onset" ] },
+    { "diagnosis": "Pulmonary embolism", "supports": [ "pc-breath" ], "rulesOut": [ "neg-legs", "neg-slow-onset" ] },
+    { "diagnosis": "Heart failure", "supports": [ "pc-breath", "pc-fatigue" ], "rulesOut": [ "neg-orthopnoea" ] },
+    { "diagnosis": "Pulmonary tuberculosis", "supports": [ "pc-cough", "pc-fatigue" ], "rulesOut": [ "neg-fever", "neg-tb-contact", "sr-negatives" ] },
+    { "diagnosis": "Asthma", "supports": [ "pc-breath", "pc-cough" ], "rulesOut": [ "neg-childhood-wheeze" ] },
+    { "diagnosis": "Bronchiectasis", "supports": [ "pc-cough" ], "rulesOut": [ "neg-sputum" ] },
+    { "diagnosis": "Gastro-oesophageal reflux disease", "supports": [ "pc-cough" ], "rulesOut": [ "neg-reflux" ] },
+    { "diagnosis": "ACE-inhibitor induced cough", "supports": [ "pc-cough", "allergies" ], "rulesOut": [ "med-current" ] }
   ]
 }

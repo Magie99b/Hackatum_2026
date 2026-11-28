@@ -29,21 +29,31 @@
     { "id": "allergies", "category": "allergies", "text": "No known allergies." },
     { "id": "fh", "category": "family_history", "text": "He cannot recall any particular illnesses in his family that he could name, which makes him worry even more that his family hid hereditary heart disease from him." },
     { "id": "sh-smoking", "category": "social_history", "text": "Has never smoked." },
-    { "id": "sh-alcohol", "category": "social_history", "text": "Stopped having even his occasional beer after reading online that a single drink could trigger a fatal arrhythmia with his stent. Low-risk drinking on the alcohol questionnaire (0–2 points out of 12)." },
-    { "id": "sh-living", "category": "social_history", "text": "Widower. Four people live at his address and housing is secure. Sees or talks to people he cares about almost every day, though they are getting exhausted by his constant talk of fatal illnesses. Household income around 40,000 dollars a year with private insurance." },
-    { "id": "sh-work", "category": "social_history", "text": "High school equivalency certificate. Worked full-time until January 2025 and part-time until this month; he stopped working partly because he is afraid physical exertion will kill him, leaving him with too much time to Google symptoms." },
-    { "id": "sh-mood", "category": "social_history", "text": "Visibly anxious and hypervigilant about his health. He admits he has been losing sleep researching symptoms at 3 AM, though he insists his anxiety is justified because 'the internet medical sites don't lie.'", "important": true },
-    { "id": "sh-record", "category": "social_history", "text": "He has a criminal record (since 2008) and spent a few nights in jail in the past year, which increased his stress and distrust of waiting around for things to get worse.", "hidden": true }
+    { "id": "sh-alcohol", "category": "social_history", "text": "A beer now and then. Low-risk drinking on the alcohol questionnaire (2 points out of 12)." },
+    { "id": "sh-living", "category": "social_history", "text": "Widower. Four people live at his address and housing is secure. Sees or talks to people he cares about almost every day, although he was socially isolated until January 2026. Household income around 40,000 dollars a year with private insurance." },
+    { "id": "sh-work", "category": "social_history", "text": "High school equivalency certificate. Worked full-time until January 2025 and part-time until this month; he is now not working and not looking for work." },
+    { "id": "sh-mood", "category": "social_history", "text": "Says he feels fine in himself and not stressed at all. Mood and anxiety questionnaires were normal." },
+    { "id": "sh-record", "category": "social_history", "text": "He has a criminal record (since 2008) and spent a few nights in jail in the past year.", "hidden": true },
+    { "id": "neg-home-bp", "category": "past_medical_history", "text": "Before he started tablets, his blood pressure was high at home too, not only at the doctor's." },
+    { "id": "neg-sleep", "category": "systems_review", "text": "He doesn't snore loudly, nobody has seen him stop breathing at night, and he isn't sleepy during the day." },
+    { "id": "neg-nsaid", "category": "medication", "text": "He doesn't take painkillers such as ibuprofen or naproxen." },
+    { "id": "neg-attacks", "category": "systems_review", "text": "He has never had attacks of pounding headache, sweating and a racing heart." },
+    { "id": "neg-steroids", "category": "medication", "text": "He has never taken steroid tablets." },
+    { "id": "neg-heat", "category": "systems_review", "text": "No shaking hands and no feeling hot or sweaty." }
   ],
   "diagnosis": {
     "name": "Essential hypertension"
   },
   "differentials": [
-    "Secondary hypertension (renal or endocrine cause)",
-    "White-coat hypertension",
-    "Chronic kidney disease",
-    "Obstructive sleep apnoea",
-    "NSAID-induced hypertension",
-    "Hypertensive heart disease"
+    { "diagnosis": "Essential hypertension", "correct": true, "supports": [ "pmh-htn", "med-bp-dm", "pmh-control", "pmh-diabetes", "pmh-weight" ], "rulesOut": [] },
+    { "diagnosis": "White-coat hypertension", "supports": [ "pc-nocomplaints" ], "rulesOut": [ "neg-home-bp" ] },
+    { "diagnosis": "Chronic kidney disease", "supports": [ "pmh-diabetes" ], "rulesOut": [ "pmh-control", "sr-negatives" ] },
+    { "diagnosis": "Obstructive sleep apnoea", "supports": [ "pmh-weight" ], "rulesOut": [ "neg-sleep" ] },
+    { "diagnosis": "NSAID-induced hypertension", "supports": [], "rulesOut": [ "neg-nsaid" ] },
+    { "diagnosis": "Renal artery stenosis", "supports": [ "pmh-ihd", "pmh-diabetes" ], "rulesOut": [ "pmh-control" ] },
+    { "diagnosis": "Primary hyperaldosteronism", "supports": [ "pmh-htn" ], "rulesOut": [ "pmh-control" ] },
+    { "diagnosis": "Phaeochromocytoma", "supports": [ "pmh-htn" ], "rulesOut": [ "neg-attacks", "sr-negatives" ] },
+    { "diagnosis": "Cushing's syndrome", "supports": [ "pmh-diabetes" ], "rulesOut": [ "neg-steroids", "pmh-weight" ] },
+    { "diagnosis": "Hyperthyroidism", "supports": [ "pmh-weight" ], "rulesOut": [ "neg-heat", "sr-heart" ] }
   ]
 }

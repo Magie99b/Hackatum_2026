@@ -35,5 +35,26 @@
     "communicationRubric": "Calgary–Cambridge, Exam scales, SPIKES & NURSE",
     "strengthsTitle": "What went well",
     "improvementsTitle": "To try next time"
+  },
+  "path": {
+    "title": "Your diagnostic path",
+    "legendAsked": "came up in your interview",
+    "legendMissing": "not asked",
+    "start": "Start: {count} possible diagnoses",
+    "question": "Question {turn}",
+    "askedNoTurn": "Came up",
+    "notAsked": "Not asked",
+    "rulesOut": "rules out",
+    "wouldRuleOut": "would rule out",
+    "yourAnswer": "your answer",
+    "interviewEnd": "End of your interview. Still possible: {list}",
+    "leaf": "Only one diagnosis left",
+    "summary": {
+      "none": "Correct, and your questions ruled out every other diagnosis.",
+      "lucky-guess": "Correct, but {count} other diagnoses were still possible after your interview. The dashed questions would have made you sure.",
+      "overlooked-fact": "You chose {chosen}. The patient told you: “{fact}” That rules it out.",
+      "missed-questions": "You chose {chosen}. You never asked about this: “{fact}” That would have ruled it out."
+    },
+    "plausibleBecause": "Why {chosen} looked plausible:"
   }
 }

@@ -72,8 +72,53 @@ export interface CaseCard {
     /** Optional ICD-11 code. Fill in only when verified. */
     icd11?: string;
   };
-  /** Plausible wrong answers shown alongside the true diagnosis. */
-  differentials: string[];
+  /**
+   * Differential table: the true diagnosis plus ~10 plausible wrong ones. These are
+   * the answer options, and the basis of the diagnostic path (src/lib/automaton.ts).
+   */
+  differentials: Differential[];
+}
+
+export interface Differential {
+  diagnosis: string;
+  /** Set on exactly one entry: the true diagnosis (same name as `diagnosis.name`). */
+  correct?: boolean;
+  /** Fact IDs that point towards this diagnosis. */
+  supports: string[];
+  /** Fact IDs that make this diagnosis unlikely enough to drop it. Empty for the true diagnosis. */
+  rulesOut: string[];
+}
+
+/**
+ * Checks that the differential table can drive the diagnostic path.
+ * Returns a list of problems; empty means the table is usable.
+ */
+export function differentialProblems(c: CaseCard): string[] {
+  if (!Array.isArray(c.differentials) || c.differentials.some((d) => typeof d !== "object" || d === null)) {
+    return ["differentials must be a list of { diagnosis, supports, rulesOut } objects"];
+  }
+  const problems: string[] = [];
+  const factIds = new Set(c.facts.map((f) => f.id));
+  const correct = c.differentials.filter((d) => d.correct);
+  if (correct.length !== 1) problems.push(`exactly one differential must be correct, found ${correct.length}`);
+  else if (correct[0].diagnosis !== c.diagnosis.name) {
+    problems.push(`correct differential "${correct[0].diagnosis}" differs from diagnosis.name "${c.diagnosis.name}"`);
+  }
+  const names = new Set<string>();
+  for (const d of c.differentials) {
+    if (names.has(d.diagnosis)) problems.push(`duplicate diagnosis "${d.diagnosis}"`);
+    names.add(d.diagnosis);
+    for (const id of [...d.supports, ...d.rulesOut]) {
+      if (!factIds.has(id)) problems.push(`${d.diagnosis}: unknown fact id "${id}"`);
+    }
+    for (const id of d.supports) {
+      if (d.rulesOut.includes(id)) problems.push(`${d.diagnosis}: fact "${id}" both supports and rules it out`);
+    }
+    if (d.correct && d.rulesOut.length > 0) problems.push(`${d.diagnosis}: the true diagnosis must not be ruled out`);
+    // Without a rule-out fact, the student could never exclude it, so the path has no end.
+    if (!d.correct && d.rulesOut.length === 0) problems.push(`${d.diagnosis}: no fact rules it out`);
+  }
+  return problems;
 }
 
 /** What the browser may see. No facts, no diagnosis. */
@@ -112,6 +157,8 @@ export async function loadCase(id: number): Promise<CaseCard> {
   const c = JSON.parse(raw) as CaseCard;
   // Catches copy-paste mistakes when a new case file is created from an old one.
   if (c.id !== id) throw new Error(`Case file ${id}.json has id ${JSON.stringify(c.id)}`);
+  const problems = differentialProblems(c);
+  if (problems.length > 0) throw new Error(`Case ${id}: ${problems.join("; ")}`);
   return c;
 }
 
@@ -132,8 +179,16 @@ export async function listCases(): Promise<CaseSummary[]> {
     .filter((id): id is string => id !== undefined)
     .map(Number)
     .sort((a, b) => a - b);
-  const cases = await Promise.all(ids.map(loadCase));
-  return cases.map(toSummary);
+  // A broken case is left off the list (and logged) instead of breaking the start page.
+  const cases = await Promise.all(
+    ids.map((id) =>
+      loadCase(id).catch((err) => {
+        console.error(String(err));
+        return null;
+      }),
+    ),
+  );
+  return cases.filter((c): c is CaseCard => c !== null).map(toSummary);
 }
 
 export function toSummary(c: CaseCard): CaseSummary {

@@ -30,17 +30,29 @@
     { "id": "sh-smoking", "category": "social_history", "text": "Has never smoked." },
     { "id": "sh-alcohol", "category": "social_history", "text": "Drinks little now (1 point out of 12 on the alcohol questionnaire). In 2021 and 2022 her drinking was unhealthy, which has since resolved." },
     { "id": "sh-living", "category": "social_history", "text": "Married, living in Atlanta in a household of four. Not working since July 2026. Medicare. She feels 'quite a bit' of stress, ongoing since 2019, but sees people she is close to five or more times a week." },
-    { "id": "sh-abuse", "category": "social_history", "text": "She has been a victim of intimate partner abuse since 2014, with reports of violence in her environment in 2017 to 2018 and 2021 to 2022. Today she says she feels safe at home and is not afraid of her partner.", "hidden": true }
+    { "id": "sh-abuse", "category": "social_history", "text": "She has been a victim of intimate partner abuse since 2014, with reports of violence in her environment in 2017 to 2018 and 2021 to 2022. Today she says she feels safe at home and is not afraid of her partner.", "hidden": true },
+    { "id": "neg-dexa", "category": "past_medical_history", "text": "She has been told her bone-density scans have always been normal." },
+    { "id": "neg-colonoscopy", "category": "past_medical_history", "text": "Her colonoscopy in November 2024 was normal." },
+    { "id": "neg-abdomen", "category": "systems_review", "text": "No bloating, no swollen tummy and no change in her bowel habit." },
+    { "id": "neg-stool-blood", "category": "systems_review", "text": "No blood in her stool." },
+    { "id": "neg-vaginal-bleeding", "category": "systems_review", "text": "No unusual vaginal bleeding." },
+    { "id": "neg-neck", "category": "systems_review", "text": "No lump or swelling in her neck, no hoarse voice and no trouble swallowing." },
+    { "id": "neg-fever", "category": "systems_review", "text": "No fever or chills recently." },
+    { "id": "neg-night-sweats", "category": "systems_review", "text": "No night sweats." }
   ],
   "diagnosis": {
     "name": "Breast cancer"
   },
   "differentials": [
-    "Local recurrence of breast cancer",
-    "Metastatic breast cancer",
-    "Benign breast lump (fibroadenoma)",
-    "Fibrocystic breast change",
-    "Second primary cancer",
-    "Osteoporosis after anti-hormone treatment"
+    { "diagnosis": "Breast cancer", "correct": true, "supports": [ "pc-reason", "pmh-cancer", "med-past", "pmh-screening" ], "rulesOut": [] },
+    { "diagnosis": "Osteoporosis", "supports": [ "pmh-screening", "med-past" ], "rulesOut": [ "neg-dexa" ] },
+    { "diagnosis": "Ovarian cancer", "supports": [], "rulesOut": [ "neg-abdomen", "fh" ] },
+    { "diagnosis": "Colorectal cancer", "supports": [ "pmh-screening" ], "rulesOut": [ "neg-colonoscopy", "neg-stool-blood", "neg-abdomen" ] },
+    { "diagnosis": "Endometrial cancer", "supports": [ "pmh-metabolic" ], "rulesOut": [ "neg-vaginal-bleeding" ] },
+    { "diagnosis": "Benign breast lump (fibroadenoma)", "supports": [], "rulesOut": [ "pc-breast" ] },
+    { "diagnosis": "Fibrocystic breast change", "supports": [], "rulesOut": [ "pc-breast" ] },
+    { "diagnosis": "Mastitis or breast abscess", "supports": [], "rulesOut": [ "pc-breast", "neg-fever" ] },
+    { "diagnosis": "Lymphoma", "supports": [], "rulesOut": [ "neg-fever", "neg-night-sweats", "sr-general" ] },
+    { "diagnosis": "Thyroid cancer", "supports": [], "rulesOut": [ "neg-neck" ] }
   ]
 }

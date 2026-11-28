@@ -6,6 +6,7 @@ import type { UIMessage } from "ai";
 import { submitDiagnosis } from "@/app/interview/actions";
 import type { SubmissionResult, TranscriptMessage } from "@/lib/scoring";
 import { t } from "@/lib/i18n";
+import { DiagnosticPathView } from "./DiagnosticPathView";
 
 interface Props {
   caseId: number;
@@ -62,6 +63,8 @@ export function DiagnosisPanel({ caseId, options, messages, onCancel, onFinished
             {t.interview.back}
           </Link>
         </div>
+
+        <DiagnosticPathView path={result.path} />
 
         <div className="rounded-lg border border-zinc-200 bg-white p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
