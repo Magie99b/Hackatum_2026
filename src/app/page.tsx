@@ -47,7 +47,7 @@ export default async function HomePage() {
             {/* Round photo, centered at the top of the card */}
             <div className="relative h-28 w-28 overflow-hidden rounded-full ring-2 ring-[var(--brand-teal)]">
               <Image
-                src={`/images/${c.id}.png`}
+                src={`/images/${c.id}.jpg`}
                 alt={c.patient.name}
                 fill
                 sizes="112px"

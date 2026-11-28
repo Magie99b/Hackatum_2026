@@ -12,7 +12,6 @@ interface Props {
   caseId: number;
   options: string[];
   messages: UIMessage[];
-  onCancel: () => void;
   onFinished: () => void;
 }
 
@@ -26,7 +25,7 @@ function toTranscript(messages: UIMessage[]): TranscriptMessage[] {
     .filter((m) => m.text.length > 0);
 }
 
-export function DiagnosisPanel({ caseId, options, messages, onCancel, onFinished }: Props) {
+export function DiagnosisPanel({ caseId, options, messages, onFinished }: Props) {
   const [choice, setChoice] = useState<string | null>(null);
   const [result, setResult] = useState<SubmissionResult | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -184,13 +183,6 @@ export function DiagnosisPanel({ caseId, options, messages, onCancel, onFinished
           className="rounded-md bg-[#002466] px-4 py-2 text-sm font-medium text-white hover:bg-[#002466]/85 disabled:opacity-50"
         >
           {isPending ? t.diagnosis.checking : t.diagnosis.submit}
-        </button>
-        <button
-          onClick={onCancel}
-          disabled={isPending}
-          className="rounded-md border border-[#002466]/50 px-4 py-2 text-sm text-[#002466] hover:bg-[#002466]/10 disabled:opacity-50"
-        >
-          {t.diagnosis.cancel}
         </button>
       </div>
     </section>
