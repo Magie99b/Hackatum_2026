@@ -1,0 +1,29 @@
+{
+  "appName": "Virtual Interview Patient",
+  "home": {
+    "intro": "Practise a patient interview. Talk to the patient, take a history, then decide what you think the diagnosis is.",
+    "chooseCase": "Choose a patient",
+    "start": "Start interview",
+    "years": "years"
+  },
+  "interview": {
+    "back": "Back to cases",
+    "placeholder": "Ask the patient something…",
+    "send": "Send",
+    "stop": "Stop",
+    "you": "You",
+    "emptyHint": "The patient is waiting. Start by introducing yourself.",
+    "error": "Something went wrong. Please try again.",
+    "mockBadge": "Mock mode: canned replies, no AI"
+  },
+  "diagnosis": {
+    "open": "I know what it is",
+    "title": "What is your diagnosis?",
+    "submit": "Submit diagnosis",
+    "cancel": "Keep interviewing",
+    "correct": "Correct!",
+    "wrong": "Not quite.",
+    "answerWas": "The diagnosis was:",
+    "restart": "Try again with a new interview"
+  }
+}
