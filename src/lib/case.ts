@@ -44,7 +44,8 @@ export interface Rubric {
 }
 
 export interface CaseCard {
-  id: string;
+  /** Positive integer. The file is data/cases/<id>.json. Numbers keep the diagnosis out of URLs. */
+  id: number;
   /** Neutral title shown to the student. Must not give away the diagnosis. */
   title: string;
   /** Where and why the encounter takes place. */
@@ -77,7 +78,7 @@ export interface CaseCard {
 
 /** What the browser may see. No facts, no diagnosis. */
 export interface CaseSummary {
-  id: string;
+  id: number;
   title: string;
   setting: string;
   patient: CaseCard["patient"];
@@ -88,17 +89,30 @@ const CASES_DIR = path.join(DATA_DIR, "cases");
 const PERSONALITIES_DIR = path.join(DATA_DIR, "personalities");
 const RUBRICS_DIR = path.join(DATA_DIR, "rubrics");
 
-// Ids come from the browser, so only allow plain slugs (no path traversal).
+// Personality and rubric names are plain slugs (no path traversal).
 const SAFE_ID = /^[a-z0-9-]+$/;
 
 export function isValidId(id: unknown): id is string {
   return typeof id === "string" && SAFE_ID.test(id);
 }
 
-export async function loadCase(id: string): Promise<CaseCard> {
-  if (!isValidId(id)) throw new Error(`Invalid case id: ${id}`);
+/** Case ids come from the browser, so only accept positive integers. */
+export function isValidCaseId(id: unknown): id is number {
+  return typeof id === "number" && Number.isSafeInteger(id) && id > 0;
+}
+
+/** Parses a case id from a URL parameter ("3" → 3). Returns null for anything else. */
+export function parseCaseId(value: unknown): number | null {
+  return typeof value === "string" && /^[1-9]\d*$/.test(value) ? Number(value) : null;
+}
+
+export async function loadCase(id: number): Promise<CaseCard> {
+  if (!isValidCaseId(id)) throw new Error(`Invalid case id: ${id}`);
   const raw = await readFile(path.join(CASES_DIR, `${id}.json`), "utf8");
-  return JSON.parse(raw) as CaseCard;
+  const c = JSON.parse(raw) as CaseCard;
+  // Catches copy-paste mistakes when a new case file is created from an old one.
+  if (c.id !== id) throw new Error(`Case file ${id}.json has id ${JSON.stringify(c.id)}`);
+  return c;
 }
 
 export async function loadPersonality(id: string): Promise<string> {
@@ -113,8 +127,12 @@ export async function loadRubric(id = "default"): Promise<Rubric> {
 }
 
 export async function listCases(): Promise<CaseSummary[]> {
-  const files = (await readdir(CASES_DIR)).filter((f) => f.endsWith(".json"));
-  const cases = await Promise.all(files.map((f) => loadCase(f.replace(/\.json$/, ""))));
+  const ids = (await readdir(CASES_DIR))
+    .map((f) => /^(\d+)\.json$/.exec(f)?.[1])
+    .filter((id): id is string => id !== undefined)
+    .map(Number)
+    .sort((a, b) => a - b);
+  const cases = await Promise.all(ids.map(loadCase));
   return cases.map(toSummary);
 }
 

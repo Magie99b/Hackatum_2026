@@ -1,6 +1,6 @@
 import type { GenerateContentResponse } from "@google/genai";
 import type { UIMessage } from "ai";
-import { isValidId, loadCase } from "@/lib/case";
+import { isValidCaseId, loadCase } from "@/lib/case";
 import { buildSystemPrompt } from "@/lib/prompt";
 import { MAX_MESSAGES, PATIENT_MODEL_ID, gemini, hasApiKey, patientConfig, toGeminiChat } from "@/lib/llm";
 import { textChunksToUIResponse } from "@/lib/ui-stream";
@@ -13,7 +13,7 @@ interface ChatRequest {
 export async function POST(req: Request) {
   const { caseId, messages }: ChatRequest = await req.json();
 
-  if (!isValidId(caseId) || !Array.isArray(messages) || messages.length > MAX_MESSAGES) {
+  if (!isValidCaseId(caseId) || !Array.isArray(messages) || messages.length > MAX_MESSAGES) {
     return new Response("Bad request", { status: 400 });
   }
 

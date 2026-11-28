@@ -8,7 +8,7 @@ import type { SubmissionResult, TranscriptMessage } from "@/lib/scoring";
 import { t } from "@/lib/i18n";
 
 interface Props {
-  caseId: string;
+  caseId: number;
   options: string[];
   messages: UIMessage[];
   onCancel: () => void;

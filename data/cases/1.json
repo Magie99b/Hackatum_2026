@@ -1,5 +1,5 @@
 {
-  "id": "breast-cancer-yearly-follow-up",
+  "id": 1,
   "title": "Yearly check-up after breast cancer treatment",
   "setting": "Breast clinic, annual follow-up appointment in October with mammogram and bone-density scan.",
   "personality": "matter-of-fact",
