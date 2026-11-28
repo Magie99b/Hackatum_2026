@@ -2,7 +2,15 @@ import type { GenerateContentResponse } from "@google/genai";
 import type { UIMessage } from "ai";
 import { isValidCaseId, loadCase } from "@/lib/case";
 import { buildSystemPrompt } from "@/lib/prompt";
-import { MAX_MESSAGES, PATIENT_MODEL_ID, gemini, hasApiKey, patientConfig, toGeminiChat } from "@/lib/llm";
+import {
+  MAX_MESSAGES,
+  PATIENT_MODEL_ID,
+  gemini,
+  hasApiKey,
+  logUsage,
+  patientConfig,
+  toGeminiChat,
+} from "@/lib/llm";
 import { textChunksToUIResponse } from "@/lib/ui-stream";
 
 interface ChatRequest {
@@ -37,7 +45,7 @@ export async function POST(req: Request) {
 
   try {
     const response = await chat.sendMessageStream({ message: chatInput.message });
-    return textChunksToUIResponse(textOf(response));
+    return textChunksToUIResponse(textOf(response, `chat case ${caseId}`));
   } catch (error) {
     // Errors before the first chunk (wrong model name, invalid key, quota) land here.
     console.error(`[chat] Gemini request failed (model ${PATIENT_MODEL_ID}):`, error);
@@ -45,17 +53,26 @@ export async function POST(req: Request) {
   }
 }
 
-/** Yields the text of each streamed chunk and logs why a reply came back empty (e.g. a safety block). */
-async function* textOf(response: AsyncGenerator<GenerateContentResponse>) {
+/**
+ * Yields the text of each streamed chunk, prints the token usage when the reply
+ * ends (or is interrupted), and logs why a reply came back empty (e.g. a safety block).
+ */
+async function* textOf(response: AsyncGenerator<GenerateContentResponse>, label: string) {
   let gotText = false;
   let last: GenerateContentResponse | undefined;
-  for await (const chunk of response) {
-    last = chunk;
-    const text = chunk.text;
-    if (text) {
-      gotText = true;
-      yield text;
+  let usage: GenerateContentResponse["usageMetadata"];
+  try {
+    for await (const chunk of response) {
+      last = chunk;
+      if (chunk.usageMetadata) usage = chunk.usageMetadata; // the final chunk carries the totals
+      const text = chunk.text;
+      if (text) {
+        gotText = true;
+        yield text;
+      }
     }
+  } finally {
+    logUsage(label, PATIENT_MODEL_ID, usage);
   }
   if (!gotText) {
     console.warn("[chat] empty reply, finishReason:", last?.candidates?.[0]?.finishReason, last?.promptFeedback);

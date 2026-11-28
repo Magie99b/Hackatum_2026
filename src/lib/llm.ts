@@ -1,4 +1,11 @@
-import { GoogleGenAI, ThinkingLevel, type Content, type GenerateContentConfig, type ThinkingConfig } from "@google/genai";
+import {
+  GoogleGenAI,
+  ThinkingLevel,
+  type Content,
+  type GenerateContentConfig,
+  type GenerateContentResponse,
+  type ThinkingConfig,
+} from "@google/genai";
 import type { UIMessage } from "ai";
 
 /**
@@ -109,4 +116,17 @@ export function toGeminiChat(messages: UIMessage[]): { history: Content[]; messa
   if (!last || last.role !== "user") return null;
   const message = last.parts!.map((p) => p.text).join("\n");
   return { history: turns, message };
+}
+
+/** Prints the token usage of one Gemini call to the server console. */
+export function logUsage(label: string, model: string, u: GenerateContentResponse["usageMetadata"]) {
+  if (!u) {
+    console.info(`[tokens] ${label} (${model}): no usage data (reply interrupted or blocked?)`);
+    return;
+  }
+  console.info(
+    `[tokens] ${label} (${model}): prompt=${u.promptTokenCount ?? 0} ` +
+      `(cached ${u.cachedContentTokenCount ?? 0}) output=${u.candidatesTokenCount ?? 0} ` +
+      `thinking=${u.thoughtsTokenCount ?? 0} total=${u.totalTokenCount ?? 0}`,
+  );
 }

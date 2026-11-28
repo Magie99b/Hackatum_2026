@@ -11,6 +11,7 @@ import {
   SCORING_MODEL_ID,
   gemini,
   hasApiKey,
+  logUsage,
   scoringConfig,
 } from "./llm";
 
@@ -199,6 +200,8 @@ async function evaluateTranscript(
       contents: prompt,
       config: scoringConfig(scoringPrompt.trim(), SCORING_SCHEMA),
     });
+
+    logUsage("scoring", SCORING_MODEL_ID, response.usageMetadata);
 
     const parsed = response.text ? parseScoringResponse(response.text, rubric) : null;
     if (parsed) {

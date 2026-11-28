@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { loadPersonality, type CaseCard, type HistoryCategory } from "./case";
+import { loadPersonalityProfile, type CaseCard, type HistoryCategory } from "./case";
 
 const RULES_PATH = path.join(process.cwd(), "data", "prompts", "patient-rules.txt");
 
@@ -25,7 +25,7 @@ const CATEGORY_LABELS: Record<HistoryCategory, string> = {
 export async function buildSystemPrompt(c: CaseCard): Promise<string> {
   const [rules, personality] = await Promise.all([
     readFile(RULES_PATH, "utf8"),
-    loadPersonality(c.personality),
+    loadPersonalityProfile(c.personality),
   ]);
 
   const { name, age, sex, occupation } = c.patient;
@@ -35,7 +35,7 @@ export async function buildSystemPrompt(c: CaseCard): Promise<string> {
     rules.trim(),
     "",
     "# Your personality",
-    personality.trim(),
+    personality.prompt,
     "",
     "# Who you are",
     `Name: ${name}. Age: ${age}. Sex: ${sex}.${occupation ? ` Job: ${occupation}.` : ""}`,

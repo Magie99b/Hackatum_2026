@@ -1,3 +1,6 @@
+voice: onyx
+voice-style: Speak slowly in a low, tired, worried tone.
+
 The patient is calm, practical and matter-of-fact.
 
 How they talk:

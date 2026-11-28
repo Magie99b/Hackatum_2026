@@ -167,6 +167,41 @@ export async function loadPersonality(id: string): Promise<string> {
   return readFile(path.join(PERSONALITIES_DIR, `${id}.txt`), "utf8");
 }
 
+/** The personality file split into the prompt text and its optional voice settings. */
+export interface PersonalityProfile {
+  /** The text that goes into the chat prompt (voice lines removed). */
+  prompt: string;
+  /** OpenAI TTS voice name, from a "voice: <name>" line in the personality file. */
+  voice?: string;
+  /** Optional delivery instructions, from a "voice-style: <text>" line. */
+  voiceStyle?: string;
+}
+
+/**
+ * Reads data/personalities/<id>.txt. Lines of the form
+ *   voice: onyx
+ *   voice-style: Speak slowly, in a tired and worried tone.
+ * are taken out of the prompt text and returned separately, so the chat model
+ * never sees them and no prompt tokens are spent on them.
+ */
+export async function loadPersonalityProfile(id: string): Promise<PersonalityProfile> {
+  const raw = (await loadPersonality(id)).replace(/\r\n/g, "\n");
+  let voice: string | undefined;
+  let voiceStyle: string | undefined;
+  const body: string[] = [];
+  for (const line of raw.split("\n")) {
+    const m = /^(voice|voice-style)\s*:\s*(.+)$/i.exec(line.trim());
+    if (!m) {
+      body.push(line);
+    } else if (m[1].toLowerCase() === "voice") {
+      voice = m[2].trim().toLowerCase();
+    } else {
+      voiceStyle = m[2].trim();
+    }
+  }
+  return { prompt: body.join("\n").trim(), voice, voiceStyle };
+}
+
 export async function loadRubric(id = "default"): Promise<Rubric> {
   if (!isValidId(id)) throw new Error(`Invalid rubric id: ${id}`);
   const raw = await readFile(path.join(RUBRICS_DIR, `${id}.json`), "utf8");
