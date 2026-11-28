@@ -22,20 +22,27 @@ export function ChatInput({ onSend, onStop, isReplying }: Props) {
 
   return (
     // The input stays enabled while the patient replies, so the student can interrupt.
-    <form onSubmit={submit} className="flex gap-2 border-t border-zinc-200 pt-3">
+    <form onSubmit={submit} className="flex gap-2 border-t border-[#002466]/50 pt-3">
       <input
         autoFocus
         value={input}
         onChange={(e) => setInput(e.target.value)}
         placeholder={t.interview.placeholder}
-        className="flex-1 rounded-md border border-zinc-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-zinc-400"
+        className="flex-1 rounded-md border border-[#002466]/50 bg-[#002466]/10 px-3 py-2 text-[#002466] placeholder:text-[#002466]/50 focus:outline-none focus:ring-2 focus:ring-[#002466]/50"
       />
       {isReplying && (
-        <button type="button" onClick={onStop} className="rounded-md border border-zinc-300 px-3 py-2 text-sm hover:bg-zinc-100">
+        <button
+          type="button"
+          onClick={onStop}
+          className="rounded-md border border-[#002466]/50 px-3 py-2 text-sm text-[#002466] hover:bg-[#002466]/10"
+        >
           {t.interview.stop}
         </button>
       )}
-      <button type="submit" className="rounded-md bg-zinc-900 px-4 py-2 text-sm text-white hover:bg-zinc-700">
+      <button
+        type="submit"
+        className="rounded-md bg-[#002466] px-4 py-2 text-sm text-white hover:bg-[#002466]/85"
+      >
         {t.interview.send}
       </button>
     </form>

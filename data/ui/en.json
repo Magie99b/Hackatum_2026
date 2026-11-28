@@ -17,7 +17,7 @@
     "mockBadge": "Mock mode: canned replies, no AI"
   },
   "diagnosis": {
-    "open": "I know what it is",
+    "open": "Enter diagnosis",
     "title": "What is your diagnosis?",
     "submit": "Submit diagnosis",
     "cancel": "Keep interviewing",
