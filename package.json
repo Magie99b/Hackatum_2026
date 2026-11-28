@@ -10,8 +10,8 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^4.0.111",
     "@ai-sdk/react": "^4.0.189",
+    "@google/genai": "^3.6.1",
     "ai": "^7.0.184",
     "next": "^16.4.6",
     "react": "^19.3.1",

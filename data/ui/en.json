@@ -13,8 +13,7 @@
     "stop": "Stop",
     "you": "You",
     "emptyHint": "The patient is waiting. Start by introducing yourself.",
-    "error": "Something went wrong. Please try again.",
-    "mockBadge": "Mock mode: canned replies, no AI"
+    "error": "Something went wrong. Please try again."
   },
   "diagnosis": {
     "open": "I know what it is",

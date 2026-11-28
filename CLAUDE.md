@@ -58,7 +58,7 @@ Feedback follows internationally used frameworks that medical students are taugh
 - **Language:** TypeScript
 - **Framework:** Next.js (App Router). The pages and the server-side API routes live in one project.
 - **UI:** Tailwind CSS + shadcn/ui components
-- **AI:** Vercel AI SDK (`ai` package) with the Anthropic provider. AI calls run **only on the server** in `src/app/api/`. The API key never reaches the browser.
+- **AI:** Google Gemini (Flash) via the official `@google/genai` SDK, using `chats.create` + `sendMessageStream`. The Vercel AI SDK (`ai`, `@ai-sdk/react`) is used only for the chat UI (`useChat`) and its stream format. AI calls run **only on the server** in `src/app/api/`. The API key never reaches the browser.
 - **Data:** JSON case cards in `data/cases/`, personalities in `data/personalities/`. No database for now.
 - **Package manager:** pnpm. Don't use npm or yarn.
 - **Hosting:** Vercel, connected to the GitLab repo. Every push gets a preview link for demos.
@@ -85,7 +85,7 @@ src/
   lib/
     case.ts               # case card type (the contract), loader
     prompt.ts             # builds system prompt from case + personality + rules
-    llm.ts                # model choice, token limits, mock mode
+    llm.ts                # model choice, token limits
     scoring.ts            # diagnosis check + history checklist
 data/
   cases/                  # case cards (*.json)
@@ -100,15 +100,14 @@ docs/                     # research notes (prompting, patient behaviour)
 A slow patient breaks the illusion, so keep replies feeling instant:
 - Always **stream** replies, so the first words appear immediately.
 - Use **one AI call per turn**. No chains of calls in the live chat. Checking, feedback and evaluation happen after the conversation or in evals.
-- Use a fast model for the patient and keep the system prompt compact. The case card and rules are static, so use prompt caching.
+- Use a fast model for the patient and keep the system prompt compact. The case card and rules are static, so Gemini's implicit caching can reuse them.
 
 ## API costs
 
 API keys have a spending cap, so test cheaply and cache what you can:
-- Use **prompt caching** for the static part of the prompt (rules, case card, personality).
+- Keep the static part of the prompt (rules, case card, personality) identical across turns, so Gemini's implicit caching can reuse it.
 - Use a small, cheap model for development and testing. Switch models through one setting in `src/lib/llm.ts`, never hard-coded in several places.
 - Limit the length of the patient's replies (max output tokens). Real patients answer briefly anyway.
-- **Mock mode:** with `MOCK_AI=true` in `.env.local`, the API route returns canned patient replies without calling the AI. Use it for UI work, so the Chat UI track costs nothing.
 - Run evals on purpose, not on every save, and start with a small set of test conversations.
 
 ## Turn-taking
@@ -153,7 +152,7 @@ Fine-tuning (prompting first, and only consider fine-tuning with real eval data)
 
 ## Environment & secrets
 
-- `.env.local` contains `ANTHROPIC_API_KEY=...` (and optionally `MOCK_AI=true`). Never commit it. It must be in `.gitignore`.
+- `.env.local` contains `GEMINI_API_KEY=...` (optionally `GEMINI_MODEL=...`). Never commit it. It must be in `.gitignore`.
 - On Vercel, set the key in the project's environment variables.
 - **Synthetic data only.** Never use real patient data.
 
@@ -166,7 +165,8 @@ Fine-tuning (prompting first, and only consider fine-tuning with real eval data)
 ## References
 
 - Synthea: https://github.com/synthetichealth/synthea (conditions use SNOMED CT codes)
-- Vercel AI SDK: https://ai-sdk.dev
+- Google GenAI SDK (JS): https://github.com/googleapis/js-genai
+- Vercel AI SDK (chat UI): https://ai-sdk.dev
 - shadcn/ui: https://ui.shadcn.com
 - ICD-11 (WHO) for diagnosis names and codes. Countries use national versions, e.g. ICD-10-CM (US) or ICD-10-GM (Germany).
 - Calgary–Cambridge Guide: Kurtz, Silverman & Draper, *Skills for Communicating with Patients*

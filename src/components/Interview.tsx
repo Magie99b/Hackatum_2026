@@ -13,10 +13,9 @@ import { DiagnosisPanel } from "./DiagnosisPanel";
 interface Props {
   patientCase: CaseSummary;
   diagnosisOptions: string[];
-  mockMode: boolean;
 }
 
-export function Interview({ patientCase, diagnosisOptions, mockMode }: Props) {
+export function Interview({ patientCase, diagnosisOptions }: Props) {
   const [diagnosisOpen, setDiagnosisOpen] = useState(false);
   const [finished, setFinished] = useState(false);
 
@@ -56,10 +55,6 @@ export function Interview({ patientCase, diagnosisOptions, mockMode }: Props) {
           </button>
         )}
       </header>
-
-      {mockMode && (
-        <p className="mt-2 rounded bg-amber-100 px-2 py-1 text-xs text-amber-800">{t.interview.mockBadge}</p>
-      )}
 
       <ChatMessages messages={messages} patientName={patientCase.patient.name} isWaiting={status === "submitted"} />
 
