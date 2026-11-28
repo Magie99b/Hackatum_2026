@@ -19,10 +19,21 @@
     "open": "Enter diagnosis",
     "title": "What is your diagnosis?",
     "submit": "Submit diagnosis",
+    "checking": "Checking…",
     "cancel": "Keep interviewing",
     "correct": "Correct!",
     "wrong": "Not quite.",
     "answerWas": "The diagnosis was:",
-    "restart": "Try again with a new interview"
+    "restart": "Try again with a new interview",
+    "overallScore": "Overall interview score",
+    "overallFormula": "1/3 diagnosis · 1/3 important facts · 1/3 communication",
+    "diagnosisLabel": "Diagnosis",
+    "diagnosisCorrectScore": "Correct (100%)",
+    "diagnosisWrongScore": "Incorrect (0%)",
+    "historyTitle": "Important facts covered",
+    "communicationTitle": "Communication feedback",
+    "communicationRubric": "Calgary–Cambridge, Exam scales, SPIKES & NURSE",
+    "strengthsTitle": "What went well",
+    "improvementsTitle": "To try next time"
   }
 }

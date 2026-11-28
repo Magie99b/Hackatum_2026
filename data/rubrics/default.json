@@ -1,0 +1,42 @@
+{
+  "id": "default",
+  "name": "Standard Clinical Communication Rubric",
+  "description": "Evaluates interview structure and communication using the Calgary-Cambridge Guide, OSCE exam rating scales (Kalamazoo / Berlin Global Rating), and SPIKES / NURSE for emotion and serious news.",
+  "criteria": [
+    {
+      "id": "cc-initiating",
+      "framework": "Calgary–Cambridge Guide",
+      "name": "Initiating & structuring the interview",
+      "description": "Greets and introduces self, establishes rapport/agenda, keeps a clear logical flow with signposting, and closes or summarizes appropriately.",
+      "maxScore": 5
+    },
+    {
+      "id": "cc-gathering",
+      "framework": "Calgary–Cambridge Guide",
+      "name": "Information gathering & ICE",
+      "description": "Starts with open questions before narrowing down, clarifies symptom details, and actively explores the patient's ideas, concerns, and expectations (ICE).",
+      "maxScore": 5
+    },
+    {
+      "id": "scale-clarity",
+      "framework": "Exam rating scales (Kalamazoo / Berlin Global Rating)",
+      "name": "Clarity & patient-friendly language",
+      "description": "Speaks clearly without unexplained medical jargon, asks one focused question at a time, and avoids rushing or overwhelming the patient.",
+      "maxScore": 5
+    },
+    {
+      "id": "scale-relationship",
+      "framework": "Exam rating scales (Kalamazoo / Berlin Global Rating)",
+      "name": "Active listening & rapport",
+      "description": "Listens attentively, picks up on verbal cues, maintains a respectful, non-judgmental tone, and builds trust so the patient shares sensitive details.",
+      "maxScore": 5
+    },
+    {
+      "id": "spikes-nurse",
+      "framework": "SPIKES & NURSE",
+      "name": "Responding to emotions & serious concerns",
+      "description": "Applies NURSE (Naming, Understanding, Respecting, Supporting, Exploring) when the patient shows fear, worry, or distress, and uses SPIKES principles (Setting, Perception, Invitation, Knowledge, Emotions, Strategy/Summary) when addressing serious possibilities or breaking bad news.",
+      "maxScore": 5
+    }
+  ]
+}

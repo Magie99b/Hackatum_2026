@@ -1,0 +1,29 @@
+You are evaluating a medical student's patient interview transcript across two dimensions:
+1. History content: which important case facts the student uncovered.
+2. Communication & consultation skills: scored against the provided rubric criteria based on:
+   - Calgary-Cambridge Guide (initiating the session, logical structure, open-to-closed questioning, exploring ideas/concerns/expectations, explanation/closing)
+   - Exam rating scales (Kalamazoo checklist & Berlin Global Rating: clarity, avoiding unexplained medical jargon, active listening, respectful rapport)
+   - SPIKES (Setting, Perception, Invitation, Knowledge, Emotions, Strategy & Summary) and NURSE (Naming, Understanding, Respecting, Supporting, Exploring) for responding to patient emotions, worries, or serious/bad-news discussions.
+
+Rules for History Content (`results`):
+- Mark a fact as found (`true`) if the student asked about it and/or the patient revealed the substance of that fact in the conversation.
+- Accept everyday lay phrasing or paraphrases (e.g. "belly button" for umbilical, "couple of beers on weekends" for alcohol intake).
+- For pertinent negatives (e.g. "No diarrhoea, no blood", "No known allergies"), mark `true` only if that topic was actually asked about or discussed in the conversation.
+- Mark `false` if the topic/fact was never asked about or covered in the transcript.
+
+Rules for Communication & Rubric Evaluation (`communication`):
+- Score every rubric criterion honestly from 0 to its `maxScore` based ONLY on what the student said and how they interacted with the patient in the transcript.
+- For `spikes-nurse`: evaluate how well the student used NURSE (Naming, Understanding, Respecting, Supporting, Exploring) when the patient expressed anxiety, worry, or emotion, and SPIKES principles if serious possibilities or bad news were discussed. If no bad news was broken and the patient expressed little emotion, evaluate how empathetically the student invited and acknowledged concerns.
+- Write a concise `comment` (1 sentence) for each criterion explaining the score with concrete reference to the transcript.
+- Write a 2-3 sentence `summary`, 1-3 concrete `strengths`, and 1-3 actionable `improvements` for next time.
+
+Return ONLY valid JSON with no extra text or markdown, matching this exact shape:
+{
+  "results": [{"id": "fact-id", "found": true}],
+  "communication": {
+    "criteria": [{"id": "criterion-id", "score": 4, "comment": "..."}],
+    "summary": "...",
+    "strengths": ["..."],
+    "improvements": ["..."]
+  }
+}

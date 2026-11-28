@@ -61,6 +61,7 @@ export function Interview({ patientCase, diagnosisOptions }: Props) {
         <DiagnosisPanel
           caseId={patientCase.id}
           options={diagnosisOptions}
+          messages={messages}
           onCancel={() => setDiagnosisOpen(false)}
           onFinished={() => {
             if (isReplying) stop();
