@@ -1,6 +1,5 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { generateText } from "ai";
 import {
   loadRubric,
   type CaseCard,
@@ -8,10 +7,10 @@ import {
   type Rubric,
 } from "./case";
 import {
-  SCORING_MAX_OUTPUT_TOKENS,
-  isMockMode,
-  scoringModel,
-  scoringProviderOptions,
+  SCORING_MODEL_ID,
+  gemini,
+  hasApiKey,
+  scoringConfig,
 } from "./llm";
 
 const SCORING_PROMPT_PATH = path.join(process.cwd(), "data", "prompts", "history-scoring.txt");
@@ -125,7 +124,7 @@ async function evaluateTranscript(
     };
   }
 
-  if (isMockMode()) {
+  if (!hasApiKey() || process.env.MOCK_AI === "true") {
     return {
       facts: buildFactsScore(targetFacts, matchFactsByKeywords(targetFacts, formattedTranscript)),
       communication: fallbackCommunicationFeedback(rubric, transcript),
@@ -134,28 +133,28 @@ async function evaluateTranscript(
 
   try {
     const scoringPrompt = await readFile(SCORING_PROMPT_PATH, "utf8");
-    const { text } = await generateText({
-      model: scoringModel(),
-      system: scoringPrompt.trim(),
-      prompt: [
-        "## Case context",
-        `Setting: ${c.setting}`,
-        `Bad-news case: ${c.badNews ? "yes" : "no"}`,
-        "",
-        "## Conversation transcript",
-        formattedTranscript,
-        "",
-        "## Important facts to check",
-        JSON.stringify(targetFacts.map((f) => ({ id: f.id, text: f.text }))),
-        "",
-        "## Communication rubric criteria",
-        JSON.stringify(rubric.criteria),
-      ].join("\n"),
-      maxOutputTokens: SCORING_MAX_OUTPUT_TOKENS,
-      providerOptions: scoringProviderOptions,
+    const prompt = [
+      "## Case context",
+      `Setting: ${c.setting}`,
+      `Bad-news case: ${c.badNews ? "yes" : "no"}`,
+      "",
+      "## Conversation transcript",
+      formattedTranscript,
+      "",
+      "## Important facts to check",
+      JSON.stringify(targetFacts.map((f) => ({ id: f.id, text: f.text }))),
+      "",
+      "## Communication rubric criteria",
+      JSON.stringify(rubric.criteria),
+    ].join("\n");
+
+    const response = await gemini().models.generateContent({
+      model: SCORING_MODEL_ID,
+      contents: prompt,
+      config: scoringConfig(scoringPrompt.trim()),
     });
 
-    const parsed = parseScoringResponse(text, rubric);
+    const parsed = response.text ? parseScoringResponse(response.text, rubric) : null;
     if (parsed) {
       return {
         facts: buildFactsScore(

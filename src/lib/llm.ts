@@ -11,11 +11,17 @@ import type { UIMessage } from "ai";
  */
 export const PATIENT_MODEL_ID = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
 
+/** Reuse the same fast, cheap Gemini model for post-interview scoring. */
+export const SCORING_MODEL_ID = process.env.SCORING_MODEL ?? PATIENT_MODEL_ID;
+
 /**
  * On Gemini, thinking tokens count against this limit, so it must leave room
  * for them. Reply length is kept short by the prompt rules, not by this cap.
  */
 export const PATIENT_MAX_OUTPUT_TOKENS = 1024;
+
+/** Includes room for Gemini thinking tokens alongside JSON scoring output. */
+export const SCORING_MAX_OUTPUT_TOKENS = 2048;
 
 /** Upper bound on conversation length sent to the API, to cap cost per request. */
 export const MAX_MESSAGES = 80;
@@ -43,6 +49,20 @@ export function patientConfig(systemInstruction: string, abortSignal: AbortSigna
     abortSignal,
     // The SDK default retries up to 5 times with up to 60 s between tries, so an
     // overloaded model looked like a frozen chat for minutes. Fail fast instead.
+    httpOptions: {
+      timeout: 30_000,
+      retryOptions: { attempts: 2, maxDelay: 2 },
+    },
+  };
+}
+
+/** Config for post-interview fact & communication scoring as structured JSON. */
+export function scoringConfig(systemInstruction: string): GenerateContentConfig {
+  return {
+    systemInstruction,
+    maxOutputTokens: SCORING_MAX_OUTPUT_TOKENS,
+    responseMimeType: "application/json",
+    thinkingConfig: thinkingConfigFor(SCORING_MODEL_ID),
     httpOptions: {
       timeout: 30_000,
       retryOptions: { attempts: 2, maxDelay: 2 },

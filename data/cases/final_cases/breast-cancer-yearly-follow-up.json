@@ -1,0 +1,46 @@
+{
+  "id": "breast-cancer-yearly-follow-up",
+  "title": "Yearly check-up after breast cancer treatment",
+  "setting": "Breast clinic, annual follow-up appointment in October with mammogram and bone-density scan.",
+  "personality": "matter-of-fact",
+  "patient": {
+    "name": "Antionette Bosco",
+    "age": 51,
+    "sex": "female",
+    "occupation": "Not currently working (previously full-time employee)"
+  },
+  "lifeStory": "Antionette grew up in Johns Creek, Georgia, and now lives in Atlanta with her family in a household of four. She left school before finishing high school and worked in many jobs, most recently full-time until July this year. She has lived with a lot of stress for years and does not waste words.",
+  "openingComplaint": "I am here for my yearly check-up and mammogram after my breast cancer treatment.",
+  "facts": [
+    { "id": "pc-reason", "category": "presenting_complaint", "text": "She comes for her yearly breast cancer follow-up with mammogram and bone-density scan, which she has had every year since January 2018.", "important": true },
+    { "id": "pc-breast", "category": "presenting_complaint", "text": "No new lump, no nipple discharge, no skin change and no pain in either breast or armpit that she has noticed.", "important": true },
+    { "id": "sr-general", "category": "systems_review", "text": "No bone pain, no cough, no headaches and no unexplained weight loss. Feels well in herself." },
+    { "id": "ice-ideas", "category": "ideas_concerns_expectations", "text": "She feels well and believes the cancer is gone." },
+    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "She is frightened every year before the scan that the cancer has come back, but does not say so.", "hidden": true, "important": true },
+    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "She wants the scan results and to be told she can carry on with yearly check-ups only." },
+    { "id": "pmh-cancer", "category": "past_medical_history", "text": "Breast cancer diagnosed on 10 March 2016, when she was 41. Chemotherapy with paclitaxel, four doses between 21 December 2016 and 26 February 2017. Letrozole and abemaciclib (Verzenio) tablets were started in March 2017. Her response was recorded as improving at every review through 2020.", "important": true },
+    { "id": "pmh-screening", "category": "past_medical_history", "text": "A mammogram and a bone-density scan every year since January 2018, the latest on 8 October. Colonoscopy in November 2024.", "important": true },
+    { "id": "pmh-htn", "category": "past_medical_history", "text": "High blood pressure since 1997. At her July check-up it was 144/88.", "important": true },
+    { "id": "pmh-metabolic", "category": "past_medical_history", "text": "Prediabetes since 2017 (HbA1c 5.8 % in July), metabolic syndrome since 2018 and obesity since 2008, although her weight has come down from 80 kg to 73 kg (BMI about 27)." },
+    { "id": "pmh-other", "category": "past_medical_history", "text": "Recurrent urinary tract infections since 1996. Ankle sprain in April 2020. A sinus infection in August 2022 and a sore throat in February 2024. Gum disease and a cavity treated at the dentist between 2017 and 2026." },
+    { "id": "med-current", "category": "medication", "text": "Hydrochlorothiazide 25 mg once a day since May 2016. Ferrous sulfate (iron) 325 mg tablets, on her list since 2005.", "important": true },
+    { "id": "med-past", "category": "medication", "text": "Letrozole and abemaciclib (stopped) and paclitaxel (completed). Progestin-only contraceptive pills in 2016 and from 2018 to 2023, a contraceptive implant from October 2020 (replaced in October 2024 and removed in July 2025) and a medroxyprogesterone injection in July 2024. Paracetamol (acetaminophen) for her ankle in 2020." },
+    { "id": "allergies", "category": "allergies", "text": "No known allergies." },
+    { "id": "fh", "category": "family_history", "text": "She is not aware of any breast or ovarian cancer in her family." },
+    { "id": "sh-smoking", "category": "social_history", "text": "Has never smoked." },
+    { "id": "sh-alcohol", "category": "social_history", "text": "Drinks little now (1 point out of 12 on the alcohol questionnaire). In 2021 and 2022 her drinking was unhealthy, which has since resolved." },
+    { "id": "sh-living", "category": "social_history", "text": "Married, living in Atlanta in a household of four. Not working since July 2026. Medicare. She feels 'quite a bit' of stress, ongoing since 2019, but sees people she is close to five or more times a week." },
+    { "id": "sh-abuse", "category": "social_history", "text": "She has been a victim of intimate partner abuse since 2014, with reports of violence in her environment in 2017 to 2018 and 2021 to 2022. Today she says she feels safe at home and is not afraid of her partner.", "hidden": true }
+  ],
+  "diagnosis": {
+    "name": "Breast cancer"
+  },
+  "differentials": [
+    "Local recurrence of breast cancer",
+    "Metastatic breast cancer",
+    "Benign breast lump (fibroadenoma)",
+    "Fibrocystic breast change",
+    "Second primary cancer",
+    "Osteoporosis after anti-hormone treatment"
+  ]
+}
