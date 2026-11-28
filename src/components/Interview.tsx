@@ -170,9 +170,13 @@ export function Interview({ patientCase, diagnosisOptions }: Props) {
   );
 }
 
+/** A pending "delete the saved chat" from leaving the page; cancelled if the page mounts again at once. */
+let pendingClear: ReturnType<typeof setTimeout> | undefined;
+
 /**
- * Keeps the conversation (typed and spoken) per case in localStorage, so a reload
- * doesn't lose it. Once the diagnosis is submitted it's cleared: the next visit starts fresh.
+ * Keeps the conversation (typed and spoken) only while the student is on this page:
+ * in sessionStorage, so a reload doesn't lose it, but it is deleted when the student
+ * leaves the interview, closes the tab or submits the diagnosis.
  */
 function useSavedConversation(
   caseId: number,
@@ -184,18 +188,26 @@ function useSavedConversation(
   const restored = useRef(false);
 
   useEffect(() => {
+    clearTimeout(pendingClear);
+    // Chats saved by older versions lived in localStorage and never went away.
+    localStorage.removeItem(key);
     try {
-      const saved = JSON.parse(localStorage.getItem(key) ?? "null");
+      const saved = JSON.parse(sessionStorage.getItem(key) ?? "null");
       if (Array.isArray(saved) && saved.length > 0) setMessages(saved as UIMessage[]);
     } catch {
-      localStorage.removeItem(key);
+      sessionStorage.removeItem(key);
     }
     restored.current = true;
+    // Leaving the page (back to the cases) deletes the chat. Deferred by a tick so that
+    // React's development double-mount doesn't delete it while the page stays open.
+    return () => {
+      pendingClear = setTimeout(() => sessionStorage.removeItem(key), 0);
+    };
   }, [key, setMessages]);
 
   useEffect(() => {
     if (!restored.current) return;
-    if (finished) localStorage.removeItem(key);
-    else if (messages.length > 0) localStorage.setItem(key, JSON.stringify(messages));
+    if (finished) sessionStorage.removeItem(key);
+    else if (messages.length > 0) sessionStorage.setItem(key, JSON.stringify(messages));
   }, [key, messages, finished]);
 }
