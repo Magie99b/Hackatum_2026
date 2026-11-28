@@ -32,3 +32,8 @@ export const cacheBreakpoint = {
 
 /** MOCK_AI=true: canned replies, no API calls, no cost. */
 export const isMockMode = () => process.env.MOCK_AI === "true";
+
+/** Reuse the same fast, cheap model for post-interview history scoring. */
+export const scoringModel = patientModel;
+export const SCORING_MAX_OUTPUT_TOKENS = 1800;
+export const scoringProviderOptions = patientProviderOptions;

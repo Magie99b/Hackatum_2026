@@ -24,6 +24,23 @@ export interface CaseFact {
   text: string;
   /** Revealed only when the student asks very specifically. */
   hidden?: boolean;
+  /** Marks key facts that are scored in the post-interview history checklist. */
+  important?: boolean;
+}
+
+export interface RubricCriterion {
+  id: string;
+  framework: string;
+  name: string;
+  description: string;
+  maxScore: number;
+}
+
+export interface Rubric {
+  id: string;
+  name: string;
+  description: string;
+  criteria: RubricCriterion[];
 }
 
 export interface CaseCard {
@@ -34,6 +51,10 @@ export interface CaseCard {
   setting: string;
   /** File name (without .txt) in data/personalities/. */
   personality: string;
+  /** Optional rubric file name (without .json) in data/rubrics/. Defaults to "default". */
+  rubric?: string;
+  /** True when the case involves breaking bad news (emphasises SPIKES & NURSE). */
+  badNews?: boolean;
   patient: {
     name: string;
     age: number;
@@ -65,6 +86,7 @@ export interface CaseSummary {
 const DATA_DIR = path.join(process.cwd(), "data");
 const CASES_DIR = path.join(DATA_DIR, "cases");
 const PERSONALITIES_DIR = path.join(DATA_DIR, "personalities");
+const RUBRICS_DIR = path.join(DATA_DIR, "rubrics");
 
 // Ids come from the browser, so only allow plain slugs (no path traversal).
 const SAFE_ID = /^[a-z0-9-]+$/;
@@ -82,6 +104,12 @@ export async function loadCase(id: string): Promise<CaseCard> {
 export async function loadPersonality(id: string): Promise<string> {
   if (!isValidId(id)) throw new Error(`Invalid personality id: ${id}`);
   return readFile(path.join(PERSONALITIES_DIR, `${id}.txt`), "utf8");
+}
+
+export async function loadRubric(id = "default"): Promise<Rubric> {
+  if (!isValidId(id)) throw new Error(`Invalid rubric id: ${id}`);
+  const raw = await readFile(path.join(RUBRICS_DIR, `${id}.json`), "utf8");
+  return JSON.parse(raw) as Rubric;
 }
 
 export async function listCases(): Promise<CaseSummary[]> {
