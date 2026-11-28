@@ -41,34 +41,32 @@ export default async function HomePage() {
         <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {cases.map((c) => (
             <li
-              key={c.id}
-              className="flex min-h-40 overflow-hidden rounded-lg border border-white/15 bg-white/10 transition duration-200 ease-out hover:scale-105 hover:border-[var(--brand-teal)]/60 hover:shadow-[0_12px_40px_color-mix(in_srgb,var(--brand-teal)_35%,transparent)]"
+            key={c.id}
+            className="flex flex-col items-center rounded-lg border border-white/15 bg-[var(--brand-card)] p-6 text-center transition duration-200 ease-out hover:scale-105 hover:border-[var(--brand-teal)]/60 hover:shadow-[0_12px_40px_color-mix(in_srgb,var(--brand-teal)_35%,transparent)]"
+          >
+            {/* Round photo, centered at the top of the card */}
+            <div className="relative h-28 w-28 overflow-hidden rounded-full ring-2 ring-[var(--brand-teal)]">
+              <Image
+                src={`/images/${c.id}.png`}
+                alt={c.patient.name}
+                fill
+                sizes="112px"
+                className="object-cover"
+              />
+            </div>
+          
+            <p className="mt-4 text-lg font-bold text-[var(--brand-teal)]">{c.patient.name}</p>
+            <p className="text-sm text-white/70">
+              {c.patient.age} {t.home.years}
+            </p>
+          
+            <Link
+              href={`/interview?case=${c.id}`}
+              className="mt-4 inline-block rounded-md bg-[var(--brand-teal)] px-3 py-1.5 text-sm font-medium text-[var(--brand-blue)] hover:opacity-90"
             >
-              <div className="relative w-32 shrink-0 bg-white/5">
-                <Image
-                  src={`/patients/${c.id}.jpg`}
-                  alt={c.patient.name}
-                  fill
-                  sizes="128px"
-                  className="object-cover"
-                />
-              </div>
-
-              <div className="flex flex-1 flex-col p-4">
-                <p className="text-lg font-bold text-[var(--brand-teal)]">
-                  {c.patient.name}
-                </p>
-                <p className="text-sm text-white/70">
-                  {c.patient.age} {t.home.years}
-                </p>
-                <Link
-                  href={`/interview?case=${c.id}`}
-                  className="mt-auto inline-block self-start rounded-md bg-[var(--brand-teal)] px-3 py-1.5 text-sm font-medium text-[var(--brand-blue)] hover:opacity-90"
-                >
-                  {t.home.start}
-                </Link>
-              </div>
-            </li>
+              {t.home.start}
+            </Link>
+          </li>
           ))}
         </ul>
       </main>
