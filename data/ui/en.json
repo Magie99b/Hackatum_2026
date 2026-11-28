@@ -16,7 +16,7 @@
     "error": "Something went wrong. Please try again."
   },
   "diagnosis": {
-    "open": "I know what it is",
+    "open": "Enter diagnosis",
     "title": "What is your diagnosis?",
     "submit": "Submit diagnosis",
     "cancel": "Keep interviewing",

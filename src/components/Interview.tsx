@@ -36,24 +36,21 @@ export function Interview({ patientCase, diagnosisOptions }: Props) {
 
   return (
     <main className="mx-auto flex h-screen max-w-3xl flex-col px-4 py-4">
-      <header className="flex items-center justify-between gap-4 border-b border-zinc-200 pb-3">
+      <header className="flex items-center justify-between gap-4 border-b border-[#002466]/50 pb-3">
         <div>
-          <Link href="/" className="text-sm text-zinc-500 hover:underline">
+          <Link href="/" className="text-sm text-[#002466]/50 hover:underline">
             ← {t.interview.back}
           </Link>
-          <h1 className="text-lg font-semibold">
+          <h1 className="text-lg font-semibold text-[#002466]">
             {patientCase.patient.name}, {patientCase.patient.age}
           </h1>
-          <p className="text-sm text-zinc-500">{patientCase.setting}</p>
         </div>
-        {!finished && (
-          <button
-            onClick={() => setDiagnosisOpen(true)}
-            className="shrink-0 rounded-md bg-emerald-600 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-500"
-          >
-            {t.diagnosis.open}
-          </button>
-        )}
+        <button
+          onClick={() => setDiagnosisOpen(true)}
+          className="shrink-0 rounded-md bg-[#002466] px-3 py-2 text-sm font-medium text-white hover:bg-[#002466]/85"
+            >
+          {t.diagnosis.open}
+        </button>
       </header>
 
       <ChatMessages messages={messages} patientName={patientCase.patient.name} isWaiting={status === "submitted"} />
