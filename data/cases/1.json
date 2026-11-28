@@ -10,7 +10,6 @@
     "occupation": "Not currently working (previously full-time employee)"
   },
   "lifeStory": "Antionette grew up in Johns Creek, Georgia, and now lives in Atlanta with her family in a household of four. She left school before finishing high school and worked in many jobs, most recently full-time until July this year. She has lived with a lot of stress for years and does not waste words.",
-  "openingComplaint": "I am here for my yearly check-up and mammogram after my breast cancer treatment.",
   "facts": [
     { "id": "pc-reason", "category": "presenting_complaint", "text": "She comes for her yearly breast cancer follow-up with mammogram and bone-density scan, which she has had every year since January 2018.", "important": true },
     { "id": "pc-breast", "category": "presenting_complaint", "text": "No new lump, no nipple discharge, no skin change and no pain in either breast or armpit that she has noticed.", "important": true },
