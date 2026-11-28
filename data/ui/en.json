@@ -1,7 +1,7 @@
 {
   "appName": "Virtual Interview Patient",
   "home": {
-    "intro": "Practise a patient interview. Talk to the patient, take a history, then decide what you think the diagnosis is.",
+    "intro": "Talk to your patient as you would in clinic: listen, ask the right questions and piece together their story. Then make your diagnosis and see how you did.",
     "chooseCase": "Choose a patient",
     "start": "Start interview",
     "years": "years"

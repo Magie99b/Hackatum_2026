@@ -31,7 +31,7 @@ export default async function HomePage() {
         <h1 className={`${headingFont.className} text-center text-4xl font-bold text-white`}>
           {t.appName}
         </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-center text-white/80">
+        <p className="mx-auto mt-3 max-w-2xl text-balance text-center text-white/80">
           {t.home.intro}
         </p>
 
