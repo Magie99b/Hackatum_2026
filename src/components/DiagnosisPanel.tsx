@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import type { UIMessage } from "ai";
 import { submitDiagnosis } from "@/app/interview/actions";
-import type { SubmissionResult, TranscriptMessage } from "@/lib/scoring";
+import type { SubmissionResult } from "@/lib/scoring";
+import { toTranscript } from "@/lib/transcript";
 import { t } from "@/lib/i18n";
 import { DiagnosticPathView } from "./DiagnosticPathView";
 
@@ -13,16 +14,6 @@ interface Props {
   options: string[];
   messages: UIMessage[];
   onFinished: () => void;
-}
-
-function toTranscript(messages: UIMessage[]): TranscriptMessage[] {
-  return messages
-    .filter((m): m is UIMessage & { role: "user" | "assistant" } => m.role === "user" || m.role === "assistant")
-    .map((m) => ({
-      role: m.role,
-      text: m.parts.map((p) => (p.type === "text" ? p.text : "")).join("").trim(),
-    }))
-    .filter((m) => m.text.length > 0);
 }
 
 export function DiagnosisPanel({ caseId, options, messages, onFinished }: Props) {

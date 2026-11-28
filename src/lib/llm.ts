@@ -1,7 +1,6 @@
 import {
   GoogleGenAI,
   ThinkingLevel,
-  type Content,
   type GenerateContentConfig,
   type GenerateContentResponse,
   type ThinkingConfig,
@@ -9,22 +8,27 @@ import {
 import type { UIMessage } from "ai";
 
 /**
- * All model settings live here. Change the model in ONE place
- * (or set GEMINI_MODEL in .env.local).
- * Tested 2026-11-28: gemini-3.5-flash-lite was fastest (~0.7 s to first words) and has
- * the most generous free-tier limits. gemini-3.5-flash also works (~1-2 s).
- * gemini-2.5-flash is no longer offered to new API keys; gemini-3.8-flash and
- * gemini-3.1-flash-lite were often overloaded (503).
+ * All model settings live here. Change a model in ONE place (or in .env.local).
+ *
+ * The patient (Type mode) runs on OpenAI; post-interview scoring stays on Gemini.
  */
-export const PATIENT_MODEL_ID = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
-
-/** Reuse the same fast, cheap Gemini model for post-interview scoring. */
-export const SCORING_MODEL_ID = process.env.SCORING_MODEL ?? PATIENT_MODEL_ID;
+export const PATIENT_MODEL_ID = process.env.OPENAI_CHAT_MODEL ?? "gpt-4o-mini";
 
 /**
- * On Gemini, thinking tokens count against this limit, so it must leave room
- * for them. Reply length is kept short by the prompt rules, not by this cap.
+ * Gemini model for scoring. Tested 2026-11-28: gemini-3.5-flash-lite was fast and has the
+ * most generous free-tier limits. gemini-2.5-flash is no longer offered to new API keys;
+ * gemini-3.8-flash and gemini-3.1-flash-lite were often overloaded (503).
  */
+export const SCORING_MODEL_ID = process.env.SCORING_MODEL ?? "gemini-3.5-flash-lite";
+
+/** Talk mode: OpenAI's full-duplex voice model, and the Realtime model used when it fails. */
+export const LIVE_MODEL_ID = process.env.OPENAI_LIVE_MODEL ?? "gpt-live-1";
+export const LIVE_FALLBACK_MODEL_ID = process.env.OPENAI_LIVE_FALLBACK_MODEL ?? "gpt-realtime-2.1-mini";
+
+/** Writes down what the student says in the Realtime fallback (GPT-Live transcribes on its own). */
+export const TRANSCRIBE_MODEL_ID = process.env.OPENAI_TRANSCRIBE_MODEL ?? "gpt-4o-mini-transcribe";
+
+/** Caps one patient reply. Reply length is kept short by the prompt rules, not by this cap. */
 export const PATIENT_MAX_OUTPUT_TOKENS = 1024;
 
 /** Room for thinking tokens plus the JSON (one entry per fact, ~30 facts per case). */
@@ -33,34 +37,17 @@ export const SCORING_MAX_OUTPUT_TOKENS = 4096;
 /** Upper bound on conversation length sent to the API, to cap cost per request. */
 export const MAX_MESSAGES = 80;
 
+export const hasOpenAIKey = () => Boolean(process.env.OPENAI_API_KEY);
+
+/** Scoring needs a Gemini key; without one, scoring uses its keyword fallback. */
 export const hasApiKey = () => Boolean(process.env.GEMINI_API_KEY);
 
 let client: GoogleGenAI | undefined;
 
-/** One shared client per server process. The key is only ever read on the server. */
+/** One shared Gemini client (scoring only) per server process. The key is only ever read on the server. */
 export function gemini(): GoogleGenAI {
   client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
   return client;
-}
-
-/**
- * Chat-level config. The system prompt is identical on every turn, which lets
- * Gemini's implicit caching reuse it once it is long enough.
- */
-export function patientConfig(systemInstruction: string, abortSignal: AbortSignal): GenerateContentConfig {
-  return {
-    systemInstruction,
-    maxOutputTokens: PATIENT_MAX_OUTPUT_TOKENS,
-    thinkingConfig: thinkingConfigFor(PATIENT_MODEL_ID),
-    // Stops the request when the student presses stop or interrupts.
-    abortSignal,
-    // The SDK default retries up to 5 times with up to 60 s between tries, so an
-    // overloaded model looked like a frozen chat for minutes. Fail fast instead.
-    httpOptions: {
-      timeout: 30_000,
-      retryOptions: { attempts: 2, maxDelay: 2 },
-    },
-  };
 }
 
 /** Config for post-interview fact & communication scoring as structured JSON. */
@@ -81,7 +68,7 @@ export function scoringConfig(systemInstruction: string, responseJsonSchema: obj
 }
 
 /**
- * Role-play doesn't need reasoning, and thinking delays the first word.
+ * Scoring needs little reasoning, and thinking costs time and tokens.
  * Gemini 2.5: budget 0 turns thinking off. Gemini 3+: use the lowest level the
  * model accepts (gemini-3.8-flash rejects MINIMAL, so it gets LOW).
  */
@@ -91,31 +78,10 @@ function thinkingConfigFor(model: string): ThinkingConfig {
   return { thinkingLevel: ThinkingLevel.MINIMAL };
 }
 
-/**
- * Converts the browser's chat messages into Gemini's format:
- * everything except the last message becomes `history`, the last student
- * message is what we send with sendMessageStream.
- *
- * Gemini requires history to alternate user/model, so empty messages
- * (a reply interrupted before its first word) are dropped and consecutive
- * messages from the same side are merged (the student may send twice in a row
- * after interrupting).
- */
-export function toGeminiChat(messages: UIMessage[]): { history: Content[]; message: string } | null {
-  const turns: Content[] = [];
-  for (const m of messages) {
-    const text = m.parts.map((p) => (p.type === "text" ? p.text : "")).join("").trim();
-    if (!text) continue;
-    const role = m.role === "assistant" ? "model" : "user";
-    const previous = turns.at(-1);
-    if (previous?.role === role) previous.parts!.push({ text });
-    else turns.push({ role, parts: [{ text }] });
-  }
-
-  const last = turns.pop();
-  if (!last || last.role !== "user") return null;
-  const message = last.parts!.map((p) => p.text).join("\n");
-  return { history: turns, message };
+/** True when the conversation ends with a non-empty student message, i.e. there is something to answer. */
+export function endsWithStudent(messages: UIMessage[]): boolean {
+  const last = messages.filter((m) => m.parts.some((p) => p.type === "text" && p.text.trim())).at(-1);
+  return last?.role === "user";
 }
 
 /** Prints the token usage of one Gemini call to the server console. */

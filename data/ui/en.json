@@ -55,5 +55,29 @@
       "missed-questions": "You chose {chosen}. You never asked about this: “{fact}” That would have ruled it out."
     },
     "plausibleBecause": "Why {chosen} looked plausible:"
+  },
+  "voice": {
+    "talk": "Talk",
+    "type": "Type",
+    "modeLabel": "How do you want to interview the patient?",
+    "start": "Start talking",
+    "startHint": "Uses your microphone. Speak to {name} as you would in clinic; you can interrupt at any time.",
+    "connecting": "Connecting…",
+    "listening": "Listening…",
+    "youSpeaking": "You're speaking",
+    "patientSpeaking": "{name} is speaking",
+    "end": "End conversation",
+    "typeInstead": "Type instead",
+    "ended": {
+      "idle": "The conversation was paused after a long silence. Start again to continue.",
+      "max-length": "The conversation reached its time limit. Start again to continue.",
+      "hidden": "The conversation was paused because you left the tab. Start again to continue.",
+      "closed": "The connection ended. Start again to continue."
+    },
+    "errors": {
+      "mic-denied": "The microphone is blocked. Allow it in your browser, or type instead.",
+      "unavailable": "This browser can't do voice conversations. Please type instead.",
+      "failed": "The voice connection didn't work. Try again, or type instead."
+    }
   }
 }

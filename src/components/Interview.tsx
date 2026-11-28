@@ -2,21 +2,24 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useChat } from "@ai-sdk/react";
-import { DefaultChatTransport } from "ai";
+import { DefaultChatTransport, type UIMessage } from "ai";
 import type { CaseSummary } from "@/lib/case";
 import { t } from "@/lib/i18n";
-import { useSpokenReplies } from "@/lib/useSpokenReplies";
+import { useVoiceSession } from "@/lib/useVoiceSession";
 import { ChatMessages } from "./ChatMessages";
 import { ChatInput } from "./ChatInput";
 import { DiagnosisPanel } from "./DiagnosisPanel";
+import { VoiceControls } from "./VoiceControls";
 
 interface Props {
   patientCase: CaseSummary;
   diagnosisOptions: string[];
 }
+
+type Mode = "talk" | "type";
 
 export function Interview({ patientCase, diagnosisOptions }: Props) {
   // Notes state persisted per case in localStorage
@@ -38,10 +41,9 @@ export function Interview({ patientCase, diagnosisOptions }: Props) {
 
   const [diagnosisOpen, setDiagnosisOpen] = useState(false);
   const [finished, setFinished] = useState(false);
-  const [speak, setSpeak] = useState(true);
-  const [provider, setProvider] = useState<"gemini" | "openai">("gemini");
+  const [mode, setMode] = useState<Mode>("talk");
 
-  const { messages, sendMessage, status, stop, error } = useChat({
+  const { messages, setMessages, sendMessage, status, stop, error } = useChat({
     transport: new DefaultChatTransport({
       api: "/api/chat",
       body: { caseId: patientCase.id },
@@ -49,17 +51,29 @@ export function Interview({ patientCase, diagnosisOptions }: Props) {
   });
 
   const isReplying = status === "submitted" || status === "streaming";
-  const { cancel } = useSpokenReplies(messages, status, speak && !finished, patientCase.id);
+  // Spoken turns go into the same message list as typed ones: same bubbles, same scoring.
+  const voice = useVoiceSession(patientCase.id, messages, setMessages);
+  useSavedConversation(patientCase.id, messages, setMessages, finished);
 
+  // The student may interrupt: a new message stops the current reply.
+  async function handleSend(text: string) {
+    if (isReplying) await stop();
+    sendMessage({ text });
+  }
 
-  // The student may interrupt: a new message stops the reply and the audio.
-    async function handleSend(text: string) {
-      cancel();
-      if (isReplying) await stop();
-      sendMessage({ text }, { body: { provider } });
-    }
+  function switchMode(next: Mode) {
+    if (next === mode) return;
+    if (next === "type") void voice.stop();
+    if (next === "talk" && isReplying) void stop();
+    setMode(next);
+  }
 
-    return (
+  function openDiagnosis() {
+    void voice.stop();
+    setDiagnosisOpen(true);
+  }
+
+  return (
     <div className="flex h-screen bg-white">
       {/* Left panel: patient image and notes */}
       <div className="w-1/3 flex flex-col p-4 border-r border-[#002466] overflow-hidden">
@@ -69,7 +83,9 @@ export function Interview({ patientCase, diagnosisOptions }: Props) {
             alt={`Patient ${patientCase.patient.name}`}
             width={140}
             height={140}
-            className="rounded-full object-cover shadow-md"
+            className={`rounded-full object-cover shadow-md transition ${
+              voice.patientSpeaking ? "ring-4 ring-emerald-400" : ""
+            }`}
           />
         </div>
         <textarea
@@ -92,21 +108,23 @@ export function Interview({ patientCase, diagnosisOptions }: Props) {
             </h1>
           </div>
           <div className="flex items-center gap-3">
+            {!finished && (
+              <div role="radiogroup" aria-label={t.voice.modeLabel} className="flex rounded-md border border-[#002466]/50 p-0.5 text-sm">
+                {(["talk", "type"] as const).map((m) => (
+                  <button
+                    key={m}
+                    role="radio"
+                    aria-checked={mode === m}
+                    onClick={() => switchMode(m)}
+                    className={`rounded px-3 py-1 ${mode === m ? "bg-[#002466] text-white" : "text-[#002466] hover:bg-[#002466]/10"}`}
+                  >
+                    {m === "talk" ? t.voice.talk : t.voice.type}
+                  </button>
+                ))}
+              </div>
+            )}
             <button
-              onClick={() => setProvider((p) => (p === "gemini" ? "openai" : "gemini"))}
-              disabled={isReplying}
-              className="text-sm text-[#002466]/70 hover:underline disabled:opacity-50"
-            >
-              Model: {provider === "gemini" ? "Gemini" : "OpenAI"}
-            </button>
-            <button
-              onClick={() => { if (speak) cancel(); setSpeak((s) => !s); }}
-              className="text-sm text-[#002466]/70 hover:underline"
-            >
-              {speak ? "🔊 Voice on" : "🔇 Voice off"}
-            </button>
-            <button
-              onClick={() => setDiagnosisOpen(true)}
+              onClick={openDiagnosis}
               className="shrink-0 rounded-md bg-[#002466] px-3 py-2 text-sm font-medium text-white hover:bg-[#002466]/85"
             >
               {t.diagnosis.open}
@@ -126,20 +144,58 @@ export function Interview({ patientCase, diagnosisOptions }: Props) {
               options={diagnosisOptions}
               messages={messages}
               onFinished={() => {
-                cancel();
                 if (isReplying) stop();
+                void voice.stop();
                 setFinished(true);
               }}
             />
-          ) : (
-            <ChatInput
-              onSend={handleSend}
-              onStop={() => { cancel(); stop(); }}
-              isReplying={isReplying}
+          ) : mode === "talk" ? (
+            <VoiceControls
+              patientName={patientCase.patient.name}
+              status={voice.status}
+              error={voice.error}
+              endReason={voice.endReason}
+              studentSpeaking={voice.studentSpeaking}
+              patientSpeaking={voice.patientSpeaking}
+              onStart={() => void voice.start()}
+              onStop={() => void voice.stop()}
+              onTypeInstead={() => switchMode("type")}
             />
+          ) : (
+            <ChatInput onSend={handleSend} onStop={() => stop()} isReplying={isReplying} />
           )}
         </div>
       </div>
     </div>
   );
+}
+
+/**
+ * Keeps the conversation (typed and spoken) per case in localStorage, so a reload
+ * doesn't lose it. Once the diagnosis is submitted it's cleared: the next visit starts fresh.
+ */
+function useSavedConversation(
+  caseId: number,
+  messages: UIMessage[],
+  setMessages: (m: UIMessage[]) => void,
+  finished: boolean,
+) {
+  const key = `interview-transcript-${caseId}`;
+  const restored = useRef(false);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) ?? "null");
+      if (Array.isArray(saved) && saved.length > 0) setMessages(saved as UIMessage[]);
+    } catch {
+      localStorage.removeItem(key);
+    }
+    restored.current = true;
+  }, [key, setMessages]);
+
+  useEffect(() => {
+    if (!restored.current) return;
+    if (finished) localStorage.removeItem(key);
+    else if (messages.length > 0) localStorage.setItem(key, JSON.stringify(messages));
+  }, [key, messages, finished]);
 }

@@ -9,7 +9,7 @@
     "sex": "female",
     "occupation": "Not currently working (previously full-time employee)"
   },
-  "lifeStory": "Abbey grew up in Eastham, Massachusetts, and now lives in Boston with her husband, their son, her husband's parents and his sister in a busy household of six. She went on to higher education and worked in a series of jobs until January this year. Getting around has never been easy for her because she has no reliable transport, and she worries a lot about her health.",
+  "lifeStory": "Abbey grew up in Eastham, Massachusetts, and now lives in Boston with her husband, their son, her husband's parents and his sister in a busy household of six. She went on to higher education and worked in a series of jobs until January this year. She worries a lot about her health.",
   "openingComplaint": "I cut my foot a few weeks ago and had stitches in the emergency room. The strange thing is, I didn't even feel it. My feet have been tingly for ages.",
   "facts": [
     { "id": "pc-injury", "category": "presenting_complaint", "text": "On 25 October she stepped on a piece of glass at home and only noticed when she saw blood on the floor. The emergency department stitched the wound; it has healed.", "important": true },

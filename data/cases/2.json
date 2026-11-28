@@ -9,7 +9,7 @@
     "sex": "male",
     "occupation": "Employed full-time (job not recorded)"
   },
-  "lifeStory": "Archie grew up in Texas and is married. He went on to higher education and still works full-time. He has used a walker for years because of his knee. Money is tight at home and he does not like to talk about it.",
+  "lifeStory": "Archie grew up in Texas and is married. He went on to higher education and still works full-time. He has used a walker for years because of his knee.",
   "openingComplaint": "This cough just won't quit. It's been two months now, and the other day there was a bit of blood in it. My wife made me come.",
   "facts": [
     { "id": "pc-cough", "category": "presenting_complaint", "text": "A cough for about two months. It is different from the smoker's cough he used to have: worse and constant.", "important": true },

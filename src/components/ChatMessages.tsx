@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { UIMessage } from "ai";
 import { t } from "@/lib/i18n";
+import { messageText } from "@/lib/transcript";
 
 interface Props {
   messages: UIMessage[];
@@ -24,9 +25,12 @@ export function ChatMessages({ messages, patientName, isWaiting }: Props) {
       <p className="text-center text-sm text-[#002466]/50">{t.interview.emptyHint}</p>
       )}
 
-      {messages.map((m) => (
-        <MessageBubble key={m.id} message={m} patientName={patientName} />
-      ))}
+      {messages
+        // Talk mode creates a bubble when someone starts speaking; show it once words arrive.
+        .filter((m) => messageText(m).trim())
+        .map((m) => (
+          <MessageBubble key={m.id} message={m} patientName={patientName} />
+        ))}
 
       {isWaiting && <p className="text-sm text-[#002466]/50">{patientName} …</p>} 
       <div ref={bottomRef} />
@@ -36,7 +40,7 @@ export function ChatMessages({ messages, patientName, isWaiting }: Props) {
 
 function MessageBubble({ message, patientName }: { message: UIMessage; patientName: string }) {
   const isStudent = message.role === "user";
-  const text = message.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
+  const text = messageText(message);
 
   return (
     <div className={`flex ${isStudent ? "justify-end" : "justify-start"}`}>

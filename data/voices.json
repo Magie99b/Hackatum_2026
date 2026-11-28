@@ -1,0 +1,14 @@
+{
+  "_comment": "Patient voice by API, sex and age group. Ages: child < 13, teen 13-19, adult 20-64, older 65+. Live voice names and genders are from OpenAI's GPT-Live voice table; the age fit is a first guess, so listen and adjust. A case's own \"voice\" field overrides this table when that voice exists for the API in use.",
+  "ageGroups": { "child": 12, "teen": 19, "adult": 64 },
+  "live": {
+    "female": { "child": "gleam", "teen": "gleam", "adult": "halo", "older": "willow" },
+    "male": { "child": "meridian", "teen": "meridian", "adult": "vesper", "older": "stone" },
+    "known": ["marin", "pearl", "quartz", "ripple", "halo", "vesper", "willow", "stone", "gleam", "meridian", "beacon", "delta", "cinder"]
+  },
+  "realtime": {
+    "female": { "child": "shimmer", "teen": "coral", "adult": "marin", "older": "sage" },
+    "male": { "child": "verse", "teen": "ash", "adult": "cedar", "older": "ballad" },
+    "known": ["alloy", "ash", "ballad", "coral", "echo", "sage", "shimmer", "verse", "marin", "cedar"]
+  }
+}

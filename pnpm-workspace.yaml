@@ -1,5 +1,4 @@
 allowBuilds:
-  onnxruntime-node: set this to true or false
   protobufjs: false  # its install script only prints a version warning; not needed
   sharp: set this to true or false
 minimumReleaseAgeExclude:

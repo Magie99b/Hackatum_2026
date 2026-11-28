@@ -5,11 +5,11 @@
   "personality": "chatty-storyteller",
   "patient": {
     "name": "Amara Okafor",
-    "age": 16,
+    "age": 18,
     "sex": "female",
-    "occupation": "School student"
+    "occupation": "School student (final year)"
   },
-  "lifeStory": "Amara is in her last year before exams and plays in the school football team. She lives with her parents and two younger brothers and wants to study veterinary medicine.",
+  "lifeStory": "Amara is in her final year of school, with her last exams coming up, and plays in the school football team. She lives with her parents and two younger brothers and wants to study veterinary medicine.",
   "openingComplaint": "My nose won't stop running and my eyes itch like crazy. It's ruining my exam revision.",
   "facts": [
     { "id": "pc-nose", "category": "presenting_complaint", "text": "Runny, blocked nose with clear watery mucus and fits of sneezing for about three weeks.", "important": true },

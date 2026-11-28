@@ -1,5 +1,4 @@
-voice: onyx
-voice-style: Speak slowly in a low, tired, worried tone.
+voice-style: Speak calmly and plainly at a steady pace, in a practical, no-nonsense tone without much emotion.
 
 The patient is calm, practical and matter-of-fact.
 

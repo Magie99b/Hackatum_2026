@@ -1,20 +1,20 @@
 {
   "id": 5,
-  "title": "Wheezing and sneezing in an 11-year-old",
-  "setting": "General practice, routine appointment in September. Her mother has come along.",
+  "title": "Wheezing and sneezing",
+  "setting": "General practice, routine appointment in September. She has come on her own.",
   "personality": "chatty-storyteller",
   "patient": {
     "name": "Barbie Sporer",
-    "age": 11,
+    "age": 18,
     "sex": "female",
-    "occupation": "Schoolgirl"
+    "occupation": "High school student (final year)"
   },
-  "lifeStory": "Barbie lives with her family in Honolulu and is in sixth grade. She loves to talk and will happily tell you about school, her friends and everything that happened at the weekend. She has had allergies since she was a baby and knows exactly which foods she has to avoid. She went through a difficult phase with concentration at school in 2023, but that has settled.",
+  "lifeStory": "Barbie lives with her family and is in her final year of high school. She plays on the school volleyball team and hopes to go to college next year. She loves to talk and will happily tell you about school, her friends and everything that happened at the weekend. She has had food allergies since she was a baby and knows exactly which foods she has to avoid.",
   "openingComplaint": "I get wheezy and short of breath, and my nose is always running and I sneeze and sneeze.",
   "facts": [
     { "id": "pc-breathing", "category": "presenting_complaint", "text": "She gets short of breath with a whistling, wheezy sound in her chest. It comes and goes and has happened on and off since she was little.", "important": true },
     { "id": "pc-night-cough", "category": "presenting_complaint", "text": "She often coughs at night and wakes up, especially after a day of wheezing.", "important": true },
-    { "id": "pc-triggers", "category": "presenting_complaint", "text": "It is worse around dust, mould and animals, in the pollen season and when she runs hard in PE.", "important": true },
+    { "id": "pc-triggers", "category": "presenting_complaint", "text": "It is worse around dust, mould and animals, in the pollen season and when she runs hard at volleyball practice.", "important": true },
     { "id": "pc-reliever", "category": "presenting_complaint", "text": "Last winter, during a bad spell, a walk-in clinic doctor let her try a blue inhaler, and it helped within a few minutes. She hasn't had one since.", "important": true },
     { "id": "pc-nose", "category": "presenting_complaint", "text": "Her nose runs a lot of the time and she has fits of sneezing, often several in a row." },
     { "id": "pc-mucus", "category": "presenting_complaint", "text": "There is a lot of mucus in her nose and throat and she keeps having to clear it." },
@@ -23,36 +23,35 @@
     { "id": "neg-throat", "category": "presenting_complaint", "text": "The whistling is in her chest when she breathes out. Her throat doesn't feel tight and there is no noise when she breathes in." },
     { "id": "neg-reflux", "category": "systems_review", "text": "No heartburn, no sour taste in her mouth and no vomiting." },
     { "id": "neg-growth", "category": "past_medical_history", "text": "She has always grown normally and her stools are normal, not greasy or smelly." },
-    { "id": "neg-choking", "category": "past_medical_history", "text": "She never had a choking episode before the breathing problems started." },
     { "id": "neg-whoop", "category": "presenting_complaint", "text": "No coughing fits that end in a whoop or make her vomit." },
     { "id": "neg-sinus", "category": "systems_review", "text": "No pain or pressure in her face, and the mucus is clear, not yellow or green." },
     { "id": "ice-ideas", "category": "ideas_concerns_expectations", "text": "She thinks it is just her allergies flaring up again, the way they do every year." },
-    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "She is embarrassed when she wheezes and coughs in PE, and afraid of being left out of PE or the school trip because of her breathing.", "hidden": true, "important": true },
-    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "She hopes for a medicine that makes the wheeze and sneezing go away. Her mother wants to know why she wheezes and whether she needs an inhaler." },
+    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "She is embarrassed when she wheezes and coughs at volleyball, and afraid she will have to quit the team or miss the senior class trip because of her breathing.", "hidden": true, "important": true },
+    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "She hopes for a medicine that makes the wheeze and sneezing go away. Her mother told her to ask why she wheezes and whether she needs an inhaler." },
     { "id": "pmh-rhinitis", "category": "past_medical_history", "text": "Year-round hay-fever symptoms (perennial allergic rhinitis) since February 2018." },
     { "id": "pmh-infections", "category": "past_medical_history", "text": "Acute bronchitis in September 2018. Ear infections in December 2018 and February 2021." },
-    { "id": "pmh-other", "category": "past_medical_history", "text": "Broke a rib in August 2017, healed by October 2017. Attention deficit disorder diagnosed in March 2023, treated with methylphenidate and counselling; that episode was closed in May 2023 and she takes nothing for it now. Gum inflammation and small cavities treated at the dentist, most recently in September 2025." },
-    { "id": "pmh-vaccines", "category": "past_medical_history", "text": "Her record shows DTaP, polio, MMR, chickenpox and hepatitis A vaccines and a flu shot every year. At her check-up on 5 September she also had Tdap, HPV, meningococcal and the seasonal flu vaccine." },
-    { "id": "med-allergy", "category": "medication", "text": "Cetirizine 5 mg tablets for her allergies, and an adrenaline (epinephrine) auto-injector, 0.3 mg, in case of a severe food reaction. No inhalers." },
+    { "id": "pmh-other", "category": "past_medical_history", "text": "Broke a rib in August 2017, healed by October 2017. Attention deficit disorder diagnosed in March 2023, treated with methylphenidate and counselling for a few months; she takes nothing for it now. Gum inflammation and small cavities treated at the dentist, most recently in September 2025." },
+    { "id": "pmh-vaccines", "category": "past_medical_history", "text": "All childhood vaccines are up to date, including the whooping-cough booster at 11, HPV at 12 and meningococcal boosters. She has a flu shot every year." },
+    { "id": "med-allergy", "category": "medication", "text": "Cetirizine 10 mg tablets for her allergies, and an adrenaline (epinephrine) auto-injector, 0.3 mg, in case of a severe food reaction. No inhalers." },
     { "id": "allergy-food", "category": "allergies", "text": "Peanut, wheat and fish. Wheat gave her a skin rash and a severe reaction (anaphylaxis); fish gave her breathlessness and a rash.", "important": true },
     { "id": "allergy-airborne", "category": "allergies", "text": "House dust mite, mould, animal dander and tree pollen. Mould gives a runny nose and sneezing; animal dander gives a stuffy, itchy nose and eyes.", "important": true },
     { "id": "fh", "category": "family_history", "text": "Her mother has hay fever and had eczema as a child. Nobody in the family has serious lung or heart disease." },
-    { "id": "sh-home", "category": "social_history", "text": "Lives in Honolulu with her family. Goes to school in sixth grade." },
-    { "id": "sh-habits", "category": "social_history", "text": "Nobody smokes at home." }
+    { "id": "sh-home", "category": "social_history", "text": "Lives with her parents and younger brother. Final year of high school, plays volleyball twice a week." },
+    { "id": "sh-habits", "category": "social_history", "text": "She has never smoked or vaped, and nobody smokes at home." }
   ],
   "diagnosis": {
-    "name": "Childhood asthma"
+    "name": "Asthma"
   },
   "differentials": [
-    { "diagnosis": "Childhood asthma", "correct": true, "supports": [ "pc-breathing", "pc-night-cough", "pc-triggers", "pc-reliever", "pc-nose", "allergy-airborne", "pmh-rhinitis", "fh" ], "rulesOut": [] },
+    { "diagnosis": "Asthma", "correct": true, "supports": [ "pc-breathing", "pc-night-cough", "pc-triggers", "pc-reliever", "pc-nose", "allergy-airborne", "pmh-rhinitis", "fh" ], "rulesOut": [] },
     { "diagnosis": "Allergic rhinitis without asthma", "supports": [ "pc-nose", "sr-eyes", "allergy-airborne" ], "rulesOut": [ "pc-breathing", "pc-reliever" ] },
     { "diagnosis": "Viral upper respiratory tract infection", "supports": [ "pc-nose", "pc-mucus" ], "rulesOut": [ "pc-breathing", "sr-negatives" ] },
     { "diagnosis": "Chronic sinusitis", "supports": [ "pc-mucus", "pc-nose" ], "rulesOut": [ "neg-sinus" ] },
     { "diagnosis": "Vocal cord dysfunction", "supports": [ "pc-breathing" ], "rulesOut": [ "neg-throat", "pc-reliever" ] },
     { "diagnosis": "Gastro-oesophageal reflux disease", "supports": [ "pc-night-cough" ], "rulesOut": [ "neg-reflux" ] },
     { "diagnosis": "Cystic fibrosis", "supports": [ "pc-mucus", "pmh-infections" ], "rulesOut": [ "neg-growth", "fh" ] },
-    { "diagnosis": "Inhaled foreign body", "supports": [ "pc-breathing" ], "rulesOut": [ "neg-choking" ] },
-    { "diagnosis": "Whooping cough (pertussis)", "supports": [ "pc-night-cough" ], "rulesOut": [ "neg-whoop", "pmh-vaccines" ] },
+    { "diagnosis": "Chronic bronchitis from smoking or vaping", "supports": [ "pc-night-cough", "pc-mucus" ], "rulesOut": [ "sh-habits" ] },
+    { "diagnosis": "Whooping cough (pertussis)", "supports": [ "pc-night-cough" ], "rulesOut": [ "neg-whoop", "pc-breathing" ] },
     { "diagnosis": "Anxiety with hyperventilation", "supports": [ "pc-breathing" ], "rulesOut": [ "pc-reliever", "pc-triggers" ] }
   ]
 }

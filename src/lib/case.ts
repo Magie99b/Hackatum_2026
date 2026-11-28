@@ -56,6 +56,10 @@ export interface CaseCard {
   rubric?: string;
   /** True when the case involves breaking bad news (emphasises SPIKES & NURSE). */
   badNews?: boolean;
+  /** Optional OpenAI voice for this patient; overrides the personality file's "voice:" line. */
+  voice?: string;
+  /** Optional delivery instructions for the voice; overrides the personality file's "voice-style:" line. */
+  voiceStyle?: string;
   patient: {
     name: string;
     age: number;
