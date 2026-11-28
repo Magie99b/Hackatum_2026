@@ -1,0 +1,42 @@
+{
+  "id": "rash-on-leg",
+  "title": "A rash on the leg",
+  "setting": "General practice, routine appointment.",
+  "personality": "chatty-storyteller",
+  "patient": {
+    "name": "Mei Lin Chen",
+    "age": 52,
+    "sex": "female",
+    "occupation": "Landscape gardener"
+  },
+  "lifeStory": "Mei Lin runs a small garden design business. She lives in a village at the edge of a forest with her husband, two teenage children and a dog. At weekends the family likes to go hiking.",
+  "openingComplaint": "A red patch on the back of her right thigh that keeps getting bigger.",
+  "facts": [
+    { "id": "pc-rash", "category": "presenting_complaint", "text": "Red patch on the back of the right thigh, first noticed about a week ago. Now about the size of a hand (around 12 cm) and still growing." },
+    { "id": "pc-appearance", "category": "presenting_complaint", "text": "Ring-shaped: redder at the edge and paler in the middle. Not itchy, not painful, maybe slightly warm." },
+    { "id": "pc-general", "category": "presenting_complaint", "text": "Feels a bit tired and achy with a mild headache. Felt feverish one evening, 37.8 °C." },
+    { "id": "pc-negatives", "category": "systems_review", "text": "No swollen or painful joints, no drooping of the face, no heart racing, no numbness. No other rashes." },
+    { "id": "exp-tick", "category": "social_history", "text": "About two and a half weeks ago she removed a tick from that exact spot after working in a garden near the forest." },
+    { "id": "exp-removal", "category": "social_history", "text": "She pulled the tick out with her fingers and thinks part of it may have stayed in. She forgot about it afterwards." },
+    { "id": "exp-work", "category": "social_history", "text": "Works outdoors every day, often in long grass and near the forest." },
+    { "id": "ice-ideas", "category": "ideas_concerns_expectations", "text": "She thinks it is an allergic reaction to a new fertiliser or a spider bite." },
+    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "A colleague was ill for a long time after something to do with ticks, and that worries her a little.", "hidden": true },
+    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "Hopes for a cream for the rash." },
+    { "id": "pmh", "category": "past_medical_history", "text": "Underactive thyroid, well controlled. Gallbladder removed eight years ago. Periods stopped two years ago." },
+    { "id": "med", "category": "medication", "text": "Levothyroxine 75 micrograms every morning." },
+    { "id": "allergies", "category": "allergies", "text": "No medicine allergies. Hay fever." },
+    { "id": "fh", "category": "family_history", "text": "Mother had breast cancer at 65 and recovered. Father had a heart attack at 72." },
+    { "id": "sh-habits", "category": "social_history", "text": "Never smoked. A glass of wine now and then." }
+  ],
+  "diagnosis": {
+    "name": "Lyme disease (borreliosis)"
+  },
+  "differentials": [
+    "Cellulitis",
+    "Allergic contact dermatitis",
+    "Tinea corporis (ringworm)",
+    "Local insect bite reaction",
+    "Granuloma annulare",
+    "Shingles (herpes zoster)"
+  ]
+}

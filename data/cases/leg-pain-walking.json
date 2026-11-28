@@ -1,0 +1,46 @@
+{
+  "id": "leg-pain-walking",
+  "title": "Calf pain when walking",
+  "setting": "General practice, routine appointment.",
+  "personality": "dry-humour-downplayer",
+  "patient": {
+    "name": "Rosa Lindqvist",
+    "age": 67,
+    "sex": "female",
+    "occupation": "Retired bookkeeper"
+  },
+  "lifeStory": "Rosa has been a widow for five years and lives alone in a small house with her dog, Pepper, whom she walks twice a day. She has two sons and a granddaughter, and plays cards with friends every Thursday. She is proud of managing on her own.",
+  "openingComplaint": "A cramping pain in the left calf when walking the dog, which makes her stop.",
+  "facts": [
+    { "id": "pc-character", "category": "presenting_complaint", "text": "A cramping, aching pain in the left calf, 'like the muscle runs out of air'." },
+    { "id": "pc-trigger", "category": "presenting_complaint", "text": "Comes on after walking about 200 metres, sooner when walking uphill or fast." },
+    { "id": "pc-relief", "category": "presenting_complaint", "text": "Goes away after standing still for two or three minutes. She pretends to look into shop windows so nobody notices. She does not need to sit down or bend forward." },
+    { "id": "pc-onset", "category": "presenting_complaint", "text": "Started about six months ago and is slowly getting worse; at first she could walk about 500 metres." },
+    { "id": "pc-rest", "category": "presenting_complaint", "text": "No pain at rest or at night. No sores or wounds on the feet." },
+    { "id": "pc-foot", "category": "presenting_complaint", "text": "The left foot often feels colder than the right." },
+    { "id": "pc-negatives", "category": "presenting_complaint", "text": "No swelling of the leg, no back pain, no numbness or tingling, no knee pain." },
+    { "id": "ice-ideas", "category": "ideas_concerns_expectations", "text": "She thinks it is arthritis or simply old age." },
+    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "She is afraid of losing her independence and not being able to walk the dog.", "hidden": true },
+    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "Hopes for a cream or some physiotherapy." },
+    { "id": "pmh-diabetes", "category": "past_medical_history", "text": "Type 2 diabetes for 12 years." },
+    { "id": "pmh-bp", "category": "past_medical_history", "text": "High blood pressure for about 10 years." },
+    { "id": "pmh-chol", "category": "past_medical_history", "text": "High cholesterol. She stopped the cholesterol tablets a year ago because of aching muscles and did not tell the doctor.", "hidden": true },
+    { "id": "med", "category": "medication", "text": "Metformin 1000 mg twice a day and amlodipine 5 mg once a day. Was prescribed atorvastatin but stopped it a year ago." },
+    { "id": "allergies", "category": "allergies", "text": "No known allergies." },
+    { "id": "fh", "category": "family_history", "text": "Brother had a stroke at 70. Mother had diabetes." },
+    { "id": "sh-smoking", "category": "social_history", "text": "Smoked 20 cigarettes a day for 40 years; now about 10 a day." },
+    { "id": "sh-alcohol", "category": "social_history", "text": "A glass of sherry on Sundays." },
+    { "id": "sh-activity", "category": "social_history", "text": "Walks the dog twice daily; otherwise sits a lot, reads and does crosswords." }
+  ],
+  "diagnosis": {
+    "name": "Peripheral arterial disease (intermittent claudication)"
+  },
+  "differentials": [
+    "Lumbar spinal stenosis",
+    "Deep vein thrombosis",
+    "Osteoarthritis of the knee",
+    "Diabetic peripheral neuropathy",
+    "Baker's cyst",
+    "Muscle strain"
+  ]
+}

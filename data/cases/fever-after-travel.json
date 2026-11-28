@@ -1,0 +1,47 @@
+{
+  "id": "fever-after-travel",
+  "title": "Fever after a holiday",
+  "setting": "General practice, same-day appointment.",
+  "personality": "chatty-storyteller",
+  "patient": {
+    "name": "Daniel Okafor",
+    "age": 34,
+    "sex": "male",
+    "occupation": "Software developer"
+  },
+  "lifeStory": "Daniel lives with his partner Jonas. He loves travelling and photography and usually runs in the park three times a week. He just came back from a long-planned backpacking trip and is full of stories about it.",
+  "openingComplaint": "High fever and feeling awful since coming back from a holiday in Southeast Asia.",
+  "facts": [
+    { "id": "pc-fever", "category": "presenting_complaint", "text": "Fever started suddenly three days ago, up to 39.8 °C, with shivering." },
+    { "id": "pc-headache", "category": "presenting_complaint", "text": "Strong headache, especially behind the eyes; moving the eyes hurts." },
+    { "id": "pc-pain", "category": "presenting_complaint", "text": "Muscles and joints ache all over, 'like every bone hurts'." },
+    { "id": "pc-rash", "category": "presenting_complaint", "text": "Since this morning, a blotchy red rash on the chest and back. Only slightly itchy." },
+    { "id": "pc-gi", "category": "presenting_complaint", "text": "Feels sick, has little appetite and vomited once yesterday. No diarrhoea." },
+    { "id": "pc-bleeding", "category": "presenting_complaint", "text": "His gums bled a little when he brushed his teeth this morning.", "hidden": true },
+    { "id": "pc-negatives", "category": "systems_review", "text": "No cough, no sore throat, no stiff neck, no pain passing urine, no confusion. Drinking is OK." },
+    { "id": "travel-trip", "category": "social_history", "text": "Came back five days ago from three weeks of backpacking in Thailand and Vietnam: cities, beaches and a two-day jungle trek." },
+    { "id": "travel-bites", "category": "social_history", "text": "Got lots of mosquito bites, in the cities during the day and in the evenings. Used insect repellent only sometimes." },
+    { "id": "travel-prevention", "category": "social_history", "text": "Did not take malaria tablets. Had hepatitis A and typhoid vaccinations before the trip." },
+    { "id": "travel-other", "category": "social_history", "text": "Ate a lot of street food and swam in the sea, not in rivers or lakes. No animal bites." },
+    { "id": "travel-companion", "category": "social_history", "text": "His partner travelled with him and is well." },
+    { "id": "ice-ideas", "category": "ideas_concerns_expectations", "text": "He thinks he caught the flu on the plane." },
+    { "id": "ice-concerns", "category": "ideas_concerns_expectations", "text": "He read about malaria last night and is secretly scared.", "hidden": true },
+    { "id": "ice-expectations", "category": "ideas_concerns_expectations", "text": "Wants a sick note and something to bring the fever down." },
+    { "id": "pmh", "category": "past_medical_history", "text": "Healthy. Appendix removed at age 15." },
+    { "id": "med", "category": "medication", "text": "Has been taking paracetamol. Yesterday he also took two ibuprofen tablets from his partner." },
+    { "id": "allergies", "category": "allergies", "text": "No known allergies." },
+    { "id": "fh", "category": "family_history", "text": "Both parents have high blood pressure. Nothing else known." },
+    { "id": "sh-habits", "category": "social_history", "text": "Does not smoke. Drinks socially. No drugs." }
+  ],
+  "diagnosis": {
+    "name": "Dengue fever"
+  },
+  "differentials": [
+    "Malaria",
+    "Influenza",
+    "Typhoid fever",
+    "Chikungunya",
+    "Leptospirosis",
+    "Bacterial meningitis"
+  ]
+}
