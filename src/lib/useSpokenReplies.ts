@@ -4,12 +4,27 @@ import { useCallback, useEffect, useRef } from "react";
 import type { UIMessage } from "ai";
 import { synthesize } from "./tts-client";
 
+/** Playback speed: 1 = normal, 1.25-1.5 sounds best, above ~1.75 gets warbly. */
+const PLAYBACK_RATE = 1.25;
+
 /** Drops *stage directions* and markdown characters so they are not read aloud. */
 const clean = (s: string) => s.replace(/\*[^*]*\*/g, "").replace(/[*_#`]/g, "").trim();
 
 function play(url: string, audioRef: { current: HTMLAudioElement | null }) {
   return new Promise<void>((resolve) => {
     const a = new Audio(url);
+    a.preservesPitch = true; // time-stretch instead of shifting pitch
+    (a as any).webkitPreservesPitch = true; // older Safari
+    a.defaultPlaybackRate = PLAYBACK_RATE;
+    a.playbackRate = PLAYBACK_RATE;
+    a.addEventListener(
+      "playing",
+      () => {
+        a.playbackRate = PLAYBACK_RATE;
+        console.info("[tts] audio element: rate", a.playbackRate, "preservesPitch", a.preservesPitch);
+      },
+      { once: true },
+    );
     audioRef.current = a;
     const done = () => {
       URL.revokeObjectURL(url);
@@ -23,7 +38,12 @@ function play(url: string, audioRef: { current: HTMLAudioElement | null }) {
   });
 }
 
-export function useSpokenReplies(messages: UIMessage[], status: string, enabled: boolean, caseId: number) {
+export function useSpokenReplies(
+  messages: UIMessage[],
+  status: string,
+  enabled: boolean,
+  caseId: number,
+) {
   const cursor = useRef({ id: "", pos: 0 });
   const epoch = useRef(0);
   const queue = useRef<Promise<string | null>[]>([]);
